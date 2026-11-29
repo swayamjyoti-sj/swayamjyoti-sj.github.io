@@ -1,0 +1,84 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="description" content="Industry proposal for scientific computing runtime optimization, 2027–2031.">
+<link rel="canonical" href="https://swayamjyoti-sj.github.io/industry/">
+<link rel="stylesheet" href="style.css">
+<title>Industry</title>
+</head>
+<body>
+<header class="top wrap">
+  <a class="brand" href="../">S. Swayamjyoti · Home</a>
+  <nav aria-label="Industry navigation"><a href="#pilot">Pilot</a><a href="#research">Research</a><a href="#roadmap">Roadmap</a><a href="#revenue">Revenue</a></nav>
+</header>
+<main>
+<section class="hero wrap">
+  <div>
+    <p class="eyebrow">Proposed company · 2027–2031</p>
+    <h1>Industry</h1>
+    <p class="lede">We propose a scientific computing company that helps engineering teams get validated simulation results sooner, with a clear accounting of accuracy, wall-clock time and compute cost.</p>
+    <p class="names">S. Swayamjyoti / <a href="https://www.linkedin.com/in/mounesh-badiger/">Mounesh Badigar</a></p>
+    <a class="button" href="#pilot">See the first pilot ↓</a>
+  </div>
+  <figure class="example">
+    <figcaption><strong>Time to a validated result</strong><span>How each pilot measures value</span></figcaption>
+    <ol>
+      <li><strong>Profile</strong><span>Measure queue time, solver time, I/O, memory and failures.</span></li>
+      <li><strong>Optimize</strong><span>Tune the solver and resource configuration against a strong baseline.</span></li>
+      <li><strong>Verify</strong><span>Repeat on held-out cases and check scientific outputs at agreed tolerances.</span></li>
+    </ol>
+  </figure>
+</section>
+<section class="section wash" id="pilot"><div class="wrap">
+  <h2>Sell a six-week optimization pilot</h2>
+  <p class="section-intro">Start with industrial CAE and materials R&amp;D teams that run recurring finite-element parameter sweeps on Slurm. Scope one workflow, one cluster and one baseline. The customer supplies representative inputs and defines acceptable errors in quantities such as displacement, peak stress and reaction force.</p>
+  <div class="grid">
+    <div><h3>Baseline and interventions</h3><p>Capture hardware, code versions, mesh sizes and solver tolerances. Rank bottlenecks, then test preconditioners, warm starts across compatible jobs, CPU and GPU layouts, ensemble scheduling and I/O. Include tuning effort and failed retries in the cost comparison.</p></div>
+    <div><h3>Acceptance and handover</h3><p>Planning target: at least 25% lower median wall-clock time on held-out cases with agreed accuracy and convergence. Report p95 turnaround, CPU/GPU hours, cost and failure rates. Deliver scripts, baseline data and a regression report that the customer can rerun.</p></div>
+  </div>
+</div></section>
+<section class="section wrap" id="research">
+  <h2>Research and product development</h2>
+  <div class="product-list">
+    <div><h3>Profiler and benchmark runner</h3><p>Collect repeatable timings, numerical residuals and resource usage. Flag performance regressions when code, hardware or solver settings change.</p></div>
+    <div><h3>Solver and resource tuner</h3><p>Compare rule-based and learned selection against tuned numerical baselines. Track setup and inference costs, test transfer across meshes and machines, and fall back to the validated configuration for unfamiliar workloads.</p></div>
+    <div><h3>Campaign optimizer</h3><p>Evaluate adaptive sampling and reduced-order models for ensembles. Check error in target observables against full simulations and reserve full-order runs for cases outside the validated regime.</p></div>
+  </div>
+  <p><strong>Proposed working split.</strong> S. Swayamjyoti would lead scientific benchmarks and numerical validation. Product engineering and delivery responsibilities would be agreed with Mounesh Badigar during discovery.</p>
+</section>
+<section class="section wash" id="roadmap"><div class="wrap">
+  <h2>Five-year plan</h2>
+  <div class="years">
+    <details open><summary><strong>2027</strong> Prove the pilot</summary><p>Build the profiler for one solver stack, establish a reproducible benchmark and deliver two paid pilots. Use measured savings and delivery effort to decide which workflow to support first.</p></details>
+    <details><summary><strong>2028</strong> Launch the first license</summary><p>Release an on-premises benchmark runner with Slurm support and automated reports. Target four pilots and three license equivalents. Verify gains across a second cluster.</p></details>
+    <details><summary><strong>2029</strong> Test automated tuning</summary><p>Ship solver and resource recommendations with a baseline fallback. Test performance on unseen meshes and hardware. Target seven licenses and recruit the first HPC integration partner.</p></details>
+    <details><summary><strong>2030</strong> Expand within customer accounts</summary><p>Support multi-team deployments and test adaptive scheduling for parameter sweeps. Target 13 licenses. Track renewals, support hours and deployment lead time.</p></details>
+    <details><summary><strong>2031</strong> Scale through partners</summary><p>Publish reproducible benchmarks, package partner deployment guides and validate a second workload family before entering that market. Target 22 annual license equivalents.</p></details>
+  </div>
+</div></section>
+<section class="section wrap" id="revenue">
+  <h2>From paid pilots to annual software licenses</h2>
+  <p class="section-intro">Sell directly to simulation leads, use a fixed-price pilot to establish savings, then license the benchmark and tuning tools annually. Expand to additional teams through renewals and partner-led deployments.</p>
+  <div class="table-scroll" role="region" aria-label="Annual revenue assumptions" tabindex="0">
+  <table>
+    <caption>Illustrative base case · annual revenue in euros</caption>
+    <thead><tr><th scope="col">Year</th><th scope="col">Paid pilots</th><th scope="col">License equivalents</th><th scope="col">Total revenue</th></tr></thead>
+    <tbody>
+      <tr><th scope="row">2027</th><td>2 × €20k</td><td>0</td><td>€40k</td></tr>
+      <tr><th scope="row">2028</th><td>4 × €25k</td><td>3 × €35k</td><td>€205k</td></tr>
+      <tr><th scope="row">2029</th><td>5 × €30k</td><td>7 × €45k</td><td>€465k</td></tr>
+      <tr><th scope="row">2030</th><td>6 × €35k</td><td>13 × €55k</td><td>€925k</td></tr>
+      <tr><th scope="row">2031</th><td>8 × €35k</td><td>22 × €65k</td><td>€1.71m</td></tr>
+    </tbody>
+  </table>
+  </div>
+  <p>License equivalents represent full years of paid access. Larger deployments drive the assumed price increases. The model excludes grants and operating costs. At 2031 prices, four pilots and 11 licenses would yield €855k. Twelve pilots and 33 licenses would yield €2.565m.</p>
+  <p><strong>Quarterly measures.</strong> Pilot conversion, verified compute savings, renewals, deployment time, and gross margin after compute and delivery costs.</p>
+  <p><strong>First 90 days.</strong> Agree the working split, interview five simulation teams, reproduce one baseline, and scope one paid pilot around a measurable bottleneck.</p>
+</section>
+</main>
+<footer class="wrap footer"><a href="../">Back to the portfolio</a><a href="mailto:swayamjyoti@iam.rwth-aachen.de?subject=Scientific%20computing%20optimization%20pilot">Discuss a pilot</a></footer>
+</body>
+</html>
