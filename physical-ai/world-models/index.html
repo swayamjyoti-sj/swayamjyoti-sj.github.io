@@ -1,0 +1,111 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="description" content="A proposed collaboration between Deepta Devkota and S. Swayamjyoti on Physical AI and World Models, with a 2027–2031 research and commercialization roadmap.">
+<title>Physical AI &amp; World Models</title>
+<link rel="stylesheet" href="style.css">
+<script src="roadmap.js" defer></script>
+</head>
+<body>
+<header class="top wrap">
+  <a class="brand" href="#top">Physical AI / World Models</a>
+  <nav aria-label="Main navigation"><a href="#research">Research</a><a href="#products">Products</a><a href="#roadmap">Roadmap</a><a href="#revenue">Revenue</a></nav>
+</header>
+<main id="top">
+<section class="hero wrap" aria-labelledby="title">
+  <div>
+    <p class="eyebrow">Proposed collaboration · 2027–2031</p>
+    <h1 id="title">Physical AI &amp;<br><em>World Models</em></h1>
+    <p class="lede">Build models that predict what happens when a robot takes an action or a material is loaded. Use those predictions to decide which trials are worth running in the real world.</p>
+    <p class="names"><a href="https://www.linkedin.com/in/deeptadevkota/">Deepta Devkota</a><span aria-hidden="true"> / </span><a href="https://orcid.org/0000-0002-5237-793X">S. Swayamjyoti</a></p>
+    <a class="button" href="#roadmap">Explore the five-year plan <span aria-hidden="true">↓</span></a>
+  </div>
+  <figure class="example">
+    <figcaption><strong>One state, three possible actions</strong><span>Illustrative robot-grasp decision</span></figcaption>
+    <div class="origin">Camera + force sensors estimate grip and load</div>
+    <ol>
+      <li><strong>Lift fast</strong><span>Higher peak load and possible slip</span></li>
+      <li><strong>Lift slowly</strong><span>Monitor force and adjust grip</span></li>
+      <li><strong>Measure first</strong><span>Reduce uncertainty before lifting</span></li>
+    </ol>
+    <p>Compare predicted outcomes, try the selected action and measure what actually happens.</p>
+  </figure>
+</section>
+<section class="section wash" id="research">
+<div class="wrap">
+  <p class="eyebrow">Research program</p>
+  <h2>Predict the consequences of an intervention</h2>
+  <div class="grid">
+    <div><h3>Contact-rich robotics</h3><p>Combine a rigid-body simulator with learned residual dynamics for friction and contact. Roll out candidate grasps from synchronized camera, force and action logs, with uncertainty estimates that can trigger another measurement or a handoff.</p><p><strong>Test:</strong> Compare against physics-only and learned-only baselines on held-out parts and fixtures. Measure slip prediction, uncertainty calibration, interventions, and real trials needed to reach a fixed success rate.</p></div>
+    <div><h3>Rare events in materials</h3><p>Use activation–relaxation technique nouveau (ARTn) to sample atomistic events in metallic glasses. Learn how the probability of local rearrangement changes with stress, temperature and loading history, then propagate uncertainty to predicted localization.</p><p><strong>Test:</strong> Compare against barrier-population and reduced-order baselines on held-out specimens and loading histories. Measure event and waiting-time predictions, localization, and the number of simulations needed.</p></div>
+  </div>
+  <p class="refs">Research starting points <a href="https://arxiv.org/abs/2506.09985">V-JEPA 2</a> · <a href="https://arxiv.org/abs/2501.03575">Cosmos</a> · <a href="https://doi.org/10.1103/PhysRevB.93.144202">Atomistic rearrangements in metallic glasses</a></p>
+</div>
+</section>
+<section class="section wrap" id="products">
+  <p class="eyebrow">Product portfolio</p>
+  <h2>Start with robot-cell commissioning</h2>
+  <p class="section-intro">The first buyers would be industrial robot integrators and manufacturers commissioning repetitive handling cells. The first paid pilot would cover one cell and one task, with a comparison against the buyer’s current validation workflow.</p>
+  <div class="product-list">
+    <div><span>01 / First release</span><h3>Robot validation workbench</h3><p>Replay synchronized trajectories, vary contact conditions, rank probable failure cases and export a regression report. Track physical test hours, commissioning time and missed failures.</p></div>
+    <div><span>02 / Expansion</span><h3>World-model SDK</h3><p>Provide model rollouts, replay and evaluation APIs, dataset versioning and private deployment. Package integrations for repeated use across cells.</p></div>
+    <div><span>03 / Research prototype</span><h3>Materials simulation workbench</h3><p>Rank simulation candidates by expected information gain and visualize uncertainty in deformation forecasts. Start with research partners and license only after independent validation.</p></div>
+  </div>
+</section>
+<section class="section wash" id="roadmap">
+<div class="wrap">
+  <p class="eyebrow">2027–2031 roadmap</p>
+  <h2>From benchmark to repeatable deployment</h2>
+  <div class="years">
+    <details open><summary><strong>2027</strong> Establish the benchmark</summary><p><b>Research</b> Build the grasp benchmark and first ARTn event dataset. <b>Product</b> Release a replay prototype. <b>Growth</b> Convert two fixed-scope paid pilots. <b>Milestone</b> Reproduce a baseline on one instrumented cell and agree on test metrics with each pilot buyer.</p></details>
+    <details><summary><strong>2028</strong> Validate on a second cell</summary><p><b>Research</b> Publish the contact benchmark and calibration protocol. <b>Product</b> Ship workbench v1 with regression reports. <b>Growth</b> Sell three annual licenses and four pilots. <b>Milestone</b> Demonstrate reduced test time at matched failure detection on a second cell.</p></details>
+    <details><summary><strong>2029</strong> Launch the SDK</summary><p><b>Research</b> Test transfer across robot and part families. <b>Product</b> Ship replay and rollout APIs plus a materials prototype. <b>Growth</b> Train the first integrator and target eight annual accounts. <b>Milestone</b> Complete a repeat deployment using a documented connector and acceptance test.</p></details>
+    <details><summary><strong>2030</strong> Scale to multiple sites</summary><p><b>Research</b> Validate localization predictions across loading histories. <b>Product</b> Add private multi-site deployment and audit logs. <b>Growth</b> Target 16 annual accounts through direct sales and integrators. <b>Milestone</b> Establish renewals and measure support and compute costs per cell.</p></details>
+    <details><summary><strong>2031</strong> Grow through integrators</summary><p><b>Research</b> Replicate transfer and materials results with independent partners. <b>Product</b> Package partner deployment tools and evaluate a materials license. <b>Growth</b> Target 28 annual accounts. <b>Milestone</b> Verify partner-led installations and use renewal and margin data to choose where to expand.</p></details>
+  </div>
+</div>
+</section>
+<section class="section wrap" id="revenue">
+  <p class="eyebrow">Commercial plan</p>
+  <h2>Paid pilots lead to annual licenses</h2>
+  <p class="section-intro">Recruit design partners through direct outreach to robot integrators, then use successful pilots to sell annual software licenses. Expand within existing accounts before scaling through integrators that can install and support the product.</p>
+  <p>Illustrative annual revenue in euros, using full-year license equivalents and one-time pilot fees. The scenarios exclude grants, materials licensing and operating costs.</p>
+  <fieldset class="scenarios">
+    <legend>Revenue scenario</legend>
+    <label><input type="radio" name="scenario" value="downside"> Downside</label>
+    <label><input type="radio" name="scenario" value="base" checked> Base</label>
+    <label><input type="radio" name="scenario" value="upside"> Upside</label>
+  </fieldset>
+  <div class="table-scroll" role="region" tabindex="0" aria-label="Five-year revenue table">
+    <table>
+      <caption>Base scenario · annual revenue</caption>
+      <thead><tr><th scope="col">Year</th><th scope="col">Paid pilots</th><th scope="col">Annual licenses</th><th scope="col">Pilot revenue</th><th scope="col">License revenue</th><th scope="col">Total</th></tr></thead>
+      <tbody>
+        <tr><th scope="row">2027</th><td>2 × €25k</td><td>—</td><td>€50k</td><td>€0</td><td>€50k</td></tr>
+        <tr><th scope="row">2028</th><td>4 × €30k</td><td>3 × €45k</td><td>€120k</td><td>€135k</td><td>€255k</td></tr>
+        <tr><th scope="row">2029</th><td>5 × €35k</td><td>8 × €60k</td><td>€175k</td><td>€480k</td><td>€655k</td></tr>
+        <tr><th scope="row">2030</th><td>6 × €40k</td><td>16 × €75k</td><td>€240k</td><td>€1.20m</td><td>€1.44m</td></tr>
+        <tr><th scope="row">2031</th><td>8 × €40k</td><td>28 × €90k</td><td>€320k</td><td>€2.52m</td><td>€2.84m</td></tr>
+      </tbody>
+    </table>
+  </div>
+  <p id="scenario-note" aria-live="polite">Base case assumes pilot conversion and expansion into multi-cell accounts. Higher average license values reflect larger deployments.</p>
+  <p><strong>Metrics to review quarterly.</strong> Pilot-to-license conversion, time to commission, customer renewals, expansion per account, and gross margin after compute and integration support.</p>
+</section>
+<section class="section wash" id="collaboration">
+<div class="wrap">
+  <p class="eyebrow">Proposed collaboration</p>
+  <h2>Computational mechanics meets systems engineering</h2>
+  <div class="grid">
+    <div><h3><a href="https://www.linkedin.com/in/deeptadevkota/">Deepta Devkota</a></h3><p>Distributed systems and backend engineering. Proposed focus on data ingestion, simulation orchestration, reproducible evaluation and deployment.</p></div>
+    <div><h3><a href="https://orcid.org/0000-0002-5237-793X">S. Swayamjyoti</a></h3><p>Computational mechanics and multiscale materials modelling. Proposed focus on hybrid physical models, rare-event sampling, benchmarks and validation.</p></div>
+  </div>
+  <p><strong>First 90 days.</strong> Define one pick-and-place task and its acceptance metrics, build a replay demo from synchronized logs, and scope the first fixed-price pilot.</p>
+</div>
+</section>
+</main>
+<footer class="wrap footer">Physical AI &amp; World Models <a href="#top">Back to top ↑</a></footer>
+</body>
+</html>
