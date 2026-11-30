@@ -4,6 +4,7 @@
 <style>
 :root{--b:#1748b3;--r:#d62839;--g:#16804e;--k:#172841;--m:#526279;--line:#dbe4ef}*{box-sizing:border-box}html{scroll-behavior:smooth}body{margin:0;font-family:Arial,Helvetica,sans-serif;color:var(--k);line-height:1.6;background:#fff}a{color:var(--b)}.wrap{max-width:1200px;margin:auto;padding:0 24px}.bar{background:white;border-bottom:1px solid var(--line);position:sticky;top:0;z-index:10}.nav{min-height:68px;display:flex;align-items:center;justify-content:space-between;gap:20px;flex-wrap:wrap;padding-top:12px;padding-bottom:12px}.brand{text-decoration:none;color:var(--k);font-weight:800;letter-spacing:.08em}.nav-links{display:flex;gap:16px;flex-wrap:wrap;font-size:.9rem;font-weight:700}.nav-links a{text-decoration:none}.hero{padding:65px 0 42px}.eyebrow{font-size:.76rem;color:var(--r);font-weight:800;letter-spacing:.13em;text-transform:uppercase}h1{font-size:clamp(2.3rem,5.5vw,4.5rem);line-height:1.1;letter-spacing:-.04em;max-width:960px;margin:12px 0 20px}h1 em,h2 em{font-style:normal;color:var(--b)}.lead{max-width:880px;font-size:1.1rem;color:var(--m)}.tags{display:flex;gap:9px;flex-wrap:wrap;margin-top:22px}.tag{padding:7px 12px;border:1px solid var(--line);border-radius:50px;background:#f7faff;font-weight:700;font-size:.85rem}.section{border-top:1px solid var(--line);padding:52px 0}h2{font-size:clamp(1.65rem,3vw,2.4rem);line-height:1.2;letter-spacing:-.025em;margin:9px 0 20px}.sub{max-width:900px;color:var(--m)}.faculty{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:16px}.person{border:1px solid var(--line);border-top:5px solid var(--b);border-radius:14px;padding:24px}.person:nth-child(2){border-top-color:var(--g)}.person small{font-size:.77rem;font-weight:800;color:var(--r);letter-spacing:.08em;text-transform:uppercase}.person h3{font-size:1.35rem;margin:8px 0 5px}.person p{color:var(--m);margin:5px 0}.timeline{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:15px}.phase{padding:21px;border:1px solid var(--line);border-radius:16px;border-top:5px solid var(--b);background:#f1f7ff}.phase:nth-child(2){border-top-color:#e9ad1f;background:#fff9ec}.phase:nth-child(3){border-top-color:var(--r);background:#fff3f0}.phase:nth-child(4){border-top-color:var(--g);background:#f0faf7}.phase h3{margin:12px 0 5px;font-size:1.35rem;color:#092e55}.date{font-weight:700;font-size:.85rem;color:#3e4e62}.phase ul{padding-left:19px;margin-bottom:0}.phase li{margin:8px 0;line-height:1.35}.emoji{font-size:2rem}.grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:16px}.card{border:1px solid var(--line);border-radius:14px;padding:22px;background:white}.card:nth-child(2){border-top:4px solid var(--b)}.card:nth-child(1){border-top:4px solid var(--r)}.card:nth-child(3){border-top:4px solid var(--g)}.card h3{margin:0 0 5px;font-size:1.23rem}.card p{color:var(--m)}.card ul{padding-left:18px}.card li{margin:7px 0}.projects{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:15px}.project{padding:19px;border-radius:13px;border:1px solid var(--line)}.project h3{margin:0 0 6px}.project p{margin:0;color:var(--m)}.note{border-left:4px solid var(--b);padding:13px 18px;background:#f5f8fc;color:var(--m);font-size:.93rem;margin:22px 0}.cta{display:inline-block;background:var(--b);color:white;text-decoration:none;padding:12px 20px;border-radius:9px;font-weight:700}.footer{padding:25px 0;color:var(--m);font-size:.88rem}@media(max-width:900px){.timeline{grid-template-columns:repeat(2,minmax(0,1fr))}.grid{grid-template-columns:1fr}}@media(max-width:600px){.timeline,.faculty,.projects{grid-template-columns:1fr}.hero{padding-top:40px}.nav{align-items:flex-start}}
 .robotics-examples{align-items:start}.robotics-examples summary{cursor:pointer;font-weight:700}.robotics-examples details p{margin-bottom:0}
+.robotics-examples{grid-template-columns:repeat(auto-fit,minmax(min(100%,360px),1fr))}.robotics-examples video{display:block;width:100%;height:auto;aspect-ratio:854 / 480;margin-top:1rem;background:#132b4b;border-radius:.4rem}
 </style></head>
 <body><header class="bar"><div class="wrap nav"><a class="brand" href="../">← S. SWAYAMJYOTI</a><nav class="nav-links" aria-label="Page sections"><a href="mechanical-behaviour-2d-materials/">2D Materials Lecture</a><a href="#programme">Programme</a><a href="#curriculum">AI &amp; Robotics Curriculum</a><a href="#robotics-examples">Robotics Examples</a><a href="#faculty">Instructors</a><a href="#contact">Contact</a></nav></div></header>
 <main><section class="hero"><div class="wrap"><div class="eyebrow">Teaching · Aachen, Germany</div><h1>RWTH Training School in <em>Artificial Intelligence & Robotics</em></h1><p class="lead">An interdisciplinary, hands-on learning programme spanning machine learning, robotics fundamentals, industrial AI, intelligent automation and applied group projects. The 14-day intensive programme is presented alongside a broader three-stage robotics curriculum.</p><div class="tags"><span class="tag">14-day intensive</span><span class="tag">Aachen</span><span class="tag">Deep learning</span><span class="tag">Industrial IoT</span><span class="tag">Robotics</span><span class="tag">Hands-on projects</span></div><p class="note">Programme dates are shown as 31 January–13 February; the source schedule does not specify a year. This page describes the proposed training programme and curriculum; institutional approval, registration, industry visits and certification arrangements should be confirmed with the organizers.</p></div></section>
@@ -35,31 +36,51 @@
 <section class="section" id="robotics-examples" aria-labelledby="robotics-examples-title">
 <div class="wrap">
 <h2 id="robotics-examples-title">Robotics <em>worked numerical examples</em></h2>
-<p class="sub">Use these exercises alongside the three robotics stages. Open each example to see the given values, calculation and answer.</p>
+<p class="sub">Use these exercises alongside the three robotics stages. Open each example for a short video walkthrough and a written solution. The videos show the given values, calculation steps and answer on screen.</p>
 <h3 id="robotics-stage-1">Foundations</h3>
 <div class="grid robotics-examples">
 <details class="card" open>
 <summary>PWM and average motor voltage</summary>
+<video controls playsinline preload="none" aria-label="Video walkthrough for example 01">
+<source src="robotics-videos/example-01.mp4" type="video/mp4">
+<a href="robotics-videos/example-01.mp4">Download the video walkthrough</a>
+</video>
 <p>A motor driver switches its output between 0 V and 12 V at 500 Hz with 35% duty cycle. Find the period, on-time and average applied voltage.</p>
 <p>T = 1/500 s = 2.0 ms. The switch is on for 0.35 × 2.0 = 0.70 ms per cycle. The average applied voltage is 0.35 × 12 = <strong>4.2 V</strong>. This is an average terminal voltage for ideal switching between the stated levels.</p>
 </details>
 <details class="card">
 <summary>From encoder counts to wheel speed</summary>
+<video controls playsinline preload="none" aria-label="Video walkthrough for example 02">
+<source src="robotics-videos/example-02.mp4" type="video/mp4">
+<a href="robotics-videos/example-02.mp4">Download the video walkthrough</a>
+</video>
 <p>A wheel of radius 0.05 m has an encoder that produces 2,048 decoded counts per wheel revolution. It advances 512 counts in 0.25 s. Find its average angular speed and rim speed.</p>
 <p>512/2,048 = 0.25 revolutions, or π/2 rad. The angular speed is (π/2)/0.25 = <strong>6.28 rad/s</strong>. The rim speed is 0.05 × 6.28 = <strong>0.314 m/s</strong>.</p>
 </details>
 <details class="card">
 <summary>Gear ratio and output torque</summary>
+<video controls playsinline preload="none" aria-label="Video walkthrough for example 03">
+<source src="robotics-videos/example-03.mp4" type="video/mp4">
+<a href="robotics-videos/example-03.mp4">Download the video walkthrough</a>
+</video>
 <p>A motor supplies 0.08 N·m at 3,000 rpm through a 20:1 speed reducer with 75% efficiency. Find output speed and torque.</p>
 <p>Output speed is 3,000/20 = <strong>150 rpm</strong>. Since power equals torque times angular speed, output torque is 0.75 × 20 × 0.08 = <strong>1.20 N·m</strong>.</p>
 </details>
 <details class="card">
 <summary>Ultrasonic time of flight</summary>
+<video controls playsinline preload="none" aria-label="Video walkthrough for example 04">
+<source src="robotics-videos/example-04.mp4" type="video/mp4">
+<a href="robotics-videos/example-04.mp4">Download the video walkthrough</a>
+</video>
 <p>An ultrasonic sensor receives an echo 4.0 ms after transmitting a pulse. Use a sound speed of 343 m/s to estimate the distance to the reflector.</p>
 <p>The pulse travels to the reflector and back. Divide the total path length by two to get 343 × 0.0040/2 = <strong>0.686 m</strong>.</p>
 </details>
 <details class="card">
 <summary>Turning with a differential drive</summary>
+<video controls playsinline preload="none" aria-label="Video walkthrough for example 05">
+<source src="robotics-videos/example-05.mp4" type="video/mp4">
+<a href="robotics-videos/example-05.mp4">Download the video walkthrough</a>
+</video>
 <p>Two wheels of radius 0.05 m are separated by 0.30 m. The left wheel spins at 4 rad/s and the right at 8 rad/s. Find the velocity of the axle midpoint and its turning radius under pure rolling.</p>
 <p>The rim speeds are 0.20 and 0.40 m/s. The midpoint speed is (0.20 + 0.40)/2 = <strong>0.30 m/s</strong>. The yaw rate is (0.40 − 0.20)/0.30 = <strong>0.667 rad/s</strong> counterclockwise. The radius is 0.30/0.667 ≈ <strong>0.45 m</strong>.</p>
 </details>
@@ -68,36 +89,64 @@
 <div class="grid robotics-examples">
 <details class="card" open>
 <summary>Forward kinematics of a two-link arm</summary>
+<video controls playsinline preload="none" aria-label="Video walkthrough for example 06">
+<source src="robotics-videos/example-06.mp4" type="video/mp4">
+<a href="robotics-videos/example-06.mp4">Download the video walkthrough</a>
+</video>
 <p>A planar arm has two 0.50 m links. The shoulder angle is 30° from the x-axis and the elbow angle is 60° relative to the first link. Find the tip position.</p>
 <p>The second link points at 30° + 60° = 90°. Thus x = 0.50 cos 30° + 0.50 cos 90° = <strong>0.433 m</strong> and y = 0.50 sin 30° + 0.50 sin 90° = <strong>0.750 m</strong>.</p>
 </details>
 <details class="card">
 <summary>Inverse kinematics and two possible postures</summary>
+<video controls playsinline preload="none" aria-label="Video walkthrough for example 07">
+<source src="robotics-videos/example-07.mp4" type="video/mp4">
+<a href="robotics-videos/example-07.mp4">Download the video walkthrough</a>
+</video>
 <p>For the same arm, find both joint configurations that place the tip at (0.50, 0.50) m, assuming unrestricted joints.</p>
 <p>The squared distance is 0.50 m². The cosine law gives cos θ₂ = (0.50 − 0.25 − 0.25)/(2 × 0.50 × 0.50) = 0, so θ₂ = ±90°. The target bearing is 45°. The link geometry shifts the tip bearing relative to the first link by ±45°, so θ₁ = 45° ∓ 45°. The pairs (θ₁, θ₂) are <strong>(0°, 90°)</strong> and <strong>(90°, −90°)</strong>.</p>
 </details>
 <details class="card">
 <summary>Using a Jacobian to find tip velocity</summary>
+<video controls playsinline preload="none" aria-label="Video walkthrough for example 08">
+<source src="robotics-videos/example-08.mp4" type="video/mp4">
+<a href="robotics-videos/example-08.mp4">Download the video walkthrough</a>
+</video>
 <p>At (θ₁, θ₂) = (0°, 90°), the same arm has joint rates (0.40, −0.20) rad/s. Find the instantaneous Cartesian tip velocity.</p>
 <p>Differentiate the forward-kinematics equations with respect to the joint angles in radians. At this pose, the x row of the Jacobian is (−0.50, −0.50) and the y row is (0.50, 0). The dot products give vₓ = −0.50 × 0.40 − 0.50 × (−0.20) = <strong>−0.10 m/s</strong> and vᵧ = 0.50 × 0.40 = <strong>0.20 m/s</strong>.</p>
 </details>
 <details class="card">
 <summary>Joint torque under acceleration and gravity</summary>
+<video controls playsinline preload="none" aria-label="Video walkthrough for example 09">
+<source src="robotics-videos/example-09.mp4" type="video/mp4">
+<a href="robotics-videos/example-09.mp4">Download the video walkthrough</a>
+</video>
 <p>A horizontal arm of negligible mass holds a 2 kg payload 0.40 m from its pivot. Find the torque to start accelerating upward at 3 rad/s². Use g = 9.81 m/s².</p>
 <p>The payload inertia is 2 × 0.40² = 0.32 kg·m². Accelerating it requires 0.32 × 3 = 0.96 N·m. Gravity contributes 2 × 9.81 × 0.40 = 7.848 N·m, so the actuator supplies <strong>8.81 N·m</strong> upward, neglecting friction.</p>
 </details>
 <details class="card">
 <summary>One discrete PID update</summary>
+<video controls playsinline preload="none" aria-label="Video walkthrough for example 10">
+<source src="robotics-videos/example-10.mp4" type="video/mp4">
+<a href="robotics-videos/example-10.mp4">Download the video walkthrough</a>
+</video>
 <p>A position loop has current error 0.10 rad and previous error 0.14 rad with a 0.10 s sampling interval. The previous accumulated error is 0.02 rad·s. Find the torque command with gains Kₚ = 4 N·m/rad, Kᵢ = 2 N·m/(rad·s) and K𝒹 = 0.1 N·m·s/rad.</p>
 <p>With a rectangular integral update, I = 0.02 + 0.10 × 0.10 = 0.03 rad·s. The backward difference is D = (0.10 − 0.14)/0.10 = −0.40 rad/s. The torque is 4 × 0.10 + 2 × 0.03 + 0.1 × (−0.40) = <strong>0.42 N·m</strong> before saturation.</p>
 </details>
 <details class="card">
 <summary>Cubic joint trajectory</summary>
+<video controls playsinline preload="none" aria-label="Video walkthrough for example 11">
+<source src="robotics-videos/example-11.mp4" type="video/mp4">
+<a href="robotics-videos/example-11.mp4">Download the video walkthrough</a>
+</video>
 <p>Move one joint from 0 to 1.2 rad in 2 s with zero initial and final velocity. Find the position and velocity at 1 s.</p>
 <p>Let s = t/(2 s). The cubic θ = 1.2(3s² − 2s³) rad satisfies the four endpoint conditions. At s = 0.5, θ = <strong>0.60 rad</strong>. Differentiating gives θ̇ = (1.2/2)(6s − 6s²) = <strong>0.90 rad/s</strong> at the midpoint.</p>
 </details>
 <details class="card">
 <summary>Scoring candidate cells in A*</summary>
+<video controls playsinline preload="none" aria-label="Video walkthrough for example 12">
+<source src="robotics-videos/example-12.mp4" type="video/mp4">
+<a href="robotics-videos/example-12.mp4">Download the video walkthrough</a>
+</video>
 <p>A four-connected grid has unit move cost, goal (4, 3), and two candidates. Cell A at (2, 2) has accumulated cost 4. Cell B at (3, 1) has accumulated cost 5. Use Manhattan distance to choose the next of these two cells to expand.</p>
 <p>A has h = |4 − 2| + |3 − 2| = 3 and f = 4 + 3 = <strong>7</strong>. B has h = |4 − 3| + |3 − 1| = 3 and f = 5 + 3 = <strong>8</strong>. Expand <strong>A</strong> first when these are the only candidates.</p>
 </details>
@@ -106,26 +155,46 @@
 <div class="grid robotics-examples">
 <details class="card" open>
 <summary>Pinhole camera projection</summary>
+<video controls playsinline preload="none" aria-label="Video walkthrough for example 13">
+<source src="robotics-videos/example-13.mp4" type="video/mp4">
+<a href="robotics-videos/example-13.mp4">Download the video walkthrough</a>
+</video>
 <p>In camera coordinates, a point lies at (0.10, −0.05, 0.50) m. A pinhole camera has focal lengths fₓ = fᵧ = 600 px and principal point (320, 240) px. Find the ideal pixel coordinates with camera y increasing downward.</p>
 <p>Project by dividing the lateral coordinates by depth. Then u = 320 + 600 × 0.10/0.50 = <strong>440 px</strong> and v = 240 + 600 × (−0.05)/0.50 = <strong>180 px</strong>.</p>
 </details>
 <details class="card">
 <summary>Depth from stereo disparity</summary>
+<video controls playsinline preload="none" aria-label="Video walkthrough for example 14">
+<source src="robotics-videos/example-14.mp4" type="video/mp4">
+<a href="robotics-videos/example-14.mp4">Download the video walkthrough</a>
+</video>
 <p>Two rectified cameras have a 0.12 m baseline and focal length 600 px. A feature appears at u = 410 px in the left image and u = 380 px in the right image. Assume equal horizontal principal points.</p>
 <p>The disparity is 410 − 380 = 30 px. Depth is focal length times baseline divided by disparity, or 600 × 0.12/30 = <strong>2.40 m</strong>.</p>
 </details>
 <details class="card">
 <summary>Fusing two position readings</summary>
+<video controls playsinline preload="none" aria-label="Video walkthrough for example 15">
+<source src="robotics-videos/example-15.mp4" type="video/mp4">
+<a href="robotics-videos/example-15.mp4">Download the video walkthrough</a>
+</video>
 <p>A wheel-odometry prediction is 2.00 m with standard deviation 0.20 m. A range-based position measurement is 2.30 m with standard deviation 0.10 m. Compute a scalar Kalman update with independent errors.</p>
 <p>The gain is K = 0.20²/(0.20² + 0.10²) = 0.80. The updated mean is 2.00 + 0.80 × (2.30 − 2.00) = <strong>2.24 m</strong>. The new variance is (1 − 0.80) × 0.20² = 0.008 m², giving a standard deviation of <strong>0.089 m</strong>.</p>
 </details>
 <details class="card">
 <summary>Evaluating a defect detector</summary>
+<video controls playsinline preload="none" aria-label="Video walkthrough for example 16">
+<source src="robotics-videos/example-16.mp4" type="video/mp4">
+<a href="robotics-videos/example-16.mp4">Download the video walkthrough</a>
+</video>
 <p>A camera model detects 36 of 40 defective parts and mistakenly flags 9 acceptable parts. Find precision, recall and the F1 score for defects.</p>
 <p>There are 36 true positives, 4 false negatives and 9 false positives. Precision is 36/45 = <strong>80%</strong>. Recall is 36/40 = <strong>90%</strong>. The F1 score is 2 × 36/(2 × 36 + 9 + 4) ≈ <strong>84.7%</strong>.</p>
 </details>
 <details class="card">
 <summary>Updating a navigation policy with Q-learning</summary>
+<video controls playsinline preload="none" aria-label="Video walkthrough for example 17">
+<source src="robotics-videos/example-17.mp4" type="video/mp4">
+<a href="robotics-videos/example-17.mp4">Download the video walkthrough</a>
+</video>
 <p>In a grid simulation, a move has old value Q = 0.5, immediate reward −0.1 and maximum next-state action value 1.2. With a learning rate of 0.25 and discount factor 0.9, compute the updated Q-value.</p>
 <p>The target is −0.1 + 0.9 × 1.2 = 0.98. The update adds 0.25 × (0.98 − 0.5) = 0.12 to the old value, giving <strong>Q = 0.62</strong>.</p>
 </details>
