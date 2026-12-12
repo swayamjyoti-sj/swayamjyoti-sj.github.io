@@ -1,0 +1,272 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="Explore 24 robotics training modules across three stages, from engineering foundations to robot integration and AI.">
+  <link rel="canonical" href="https://swayamjyoti-sj.github.io/teaching/robotics-training-modules/">
+  <title>Robotics Training Modules | Teaching</title>
+  <style>
+    :root {
+      --ink: #172841;
+      --muted: #526279;
+      --blue: #1748b3;
+      --line: #dbe4ef;
+      --wash: #f1f7ff;
+      --accent: #bb2637;
+    }
+    * { box-sizing: border-box; }
+    body { margin: 0; color: var(--ink); background: white; font: 1rem/1.6 Arial, Helvetica, sans-serif; }
+    a { color: var(--blue); text-underline-offset: .18em; }
+    a:focus-visible { outline: 3px solid var(--blue); outline-offset: 4px; }
+    .wrap { max-width: 75rem; margin-inline: auto; padding-inline: clamp(1rem, 4vw, 2.5rem); }
+    .site-bar { border-bottom: 1px solid var(--line); }
+    .site-bar .wrap { display: flex; flex-wrap: wrap; justify-content: space-between; gap: .75rem; align-items: center; padding-block: 1rem; }
+    .brand { color: var(--ink); font-size: .9rem; font-weight: 800; letter-spacing: .08em; text-decoration: none; }
+    .hero { background: var(--wash); padding-block: clamp(2.5rem, 7vw, 5rem); border-bottom: 1px solid var(--line); }
+    .eyebrow { margin: 0 0 .45rem; color: var(--accent); font-size: .8rem; font-weight: 800; letter-spacing: .1em; text-transform: uppercase; }
+    h1 { margin: 0; font-size: clamp(2.45rem, 6vw, 4.5rem); line-height: 1.08; letter-spacing: -.045em; }
+    .lead { max-width: 48rem; margin: 1rem 0 0; color: var(--muted); font-size: 1.12rem; }
+    .stage-nav { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 15rem), 1fr)); gap: .75rem; margin-top: 1.75rem; }
+    .stage-nav a { display: block; padding: .8rem 1rem; background: white; border: 1px solid var(--line); border-radius: .65rem; font-weight: 700; }
+    .stage-nav a:hover { border-color: var(--blue); }
+    .stage { --stage: var(--blue); padding-block: clamp(2rem, 5vw, 3.5rem); scroll-margin-top: 1rem; }
+    .stage + .stage { border-top: 1px solid var(--line); }
+    #stage-2 { --stage: #875300; }
+    #stage-3 { --stage: #16704d; }
+    .stage .eyebrow, .stage .module-id { color: var(--stage); }
+    h2 { margin: 0; font-size: clamp(1.7rem, 4vw, 2.55rem); line-height: 1.17; letter-spacing: -.025em; }
+    .facts { margin: .85rem 0 1.4rem; padding: 0; display: flex; flex-wrap: wrap; gap: .5rem; list-style: none; }
+    .facts li { border: 1px solid var(--line); border-radius: 2rem; padding: .22rem .7rem; color: var(--muted); font-size: .9rem; }
+    .modules { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 1rem; list-style: none; margin: 0; padding: 0; }
+    .module { border: 1px solid var(--line); border-top: 3px solid var(--stage); border-radius: .75rem; padding: clamp(1rem, 3vw, 1.5rem); scroll-margin-top: 1rem; }
+    .module:target { outline: 2px solid var(--stage); outline-offset: 3px; }
+    .module-id { font-size: .83rem; font-weight: 700; }
+    h3 { margin: .3rem 0 .7rem; font-size: 1.22rem; line-height: 1.26; }
+    .module p { margin: .65rem 0 0; }
+    .module .format { color: var(--muted); font-size: .9rem; }
+    footer { border-top: 1px solid var(--line); padding-block: 1.5rem; color: var(--muted); }
+    footer p { margin: .4rem 0; }
+    @media (max-width: 44rem) { .modules { grid-template-columns: 1fr; } }
+  </style>
+</head>
+<body>
+  <header class="site-bar">
+    <div class="wrap">
+      <a class="brand" href="../../">S. SWAYAMJYOTI</a>
+      <a href="../">← Back to Teaching</a>
+    </div>
+  </header>
+  <main>
+    <div class="hero">
+      <div class="wrap">
+        <p class="eyebrow">Extended robotics curriculum</p>
+        <h1>Robotics Training Modules</h1>
+        <p class="lead">Follow 24 modules from engineering foundations and first robot motion to system integration, machine learning and robotic perception. Each module includes a learning goal and a suggested activity.</p>
+        <nav class="stage-nav" aria-label="Curriculum stages">
+          <a href="#stage-1">1. Basic robotics</a>
+          <a href="#stage-2">2. Intermediate robotics</a>
+          <a href="#stage-3">3. Data and AI in robotics</a>
+        </nav>
+      </div>
+    </div>
+    <div class="wrap">
+<section class="stage" id="stage-1" aria-labelledby="stage-1-title">
+  <header class="stage-heading">
+    <p class="eyebrow">Stage 1</p>
+    <h2 id="stage-1-title">Basic Level — Robotics</h2>
+    <ul class="facts"><li>8 modules</li><li>No prerequisites</li><li>60% practical · 40% theory</li></ul>
+  </header>
+  <ol class="modules">
+    <li class="module" id="module-1-1">
+      <a class="module-id" href="#module-1-1" aria-label="Link to module 1.1">Module 1.1</a>
+      <h3>Introduction to Robotics</h3>
+      <p class="format">Theory · All robot types</p>
+      <p><strong>Learning goal.</strong> Compare industrial, collaborative, mobile, humanoid, service and field robots. Trace the sensing, decision and actuation loop in each.</p>
+      <p><strong>Suggested activity.</strong> Choose a robot for three different tasks and explain how its mobility, payload and working environment affect the choice.</p>
+    </li>
+    <li class="module" id="module-1-2">
+      <a class="module-id" href="#module-1-2" aria-label="Link to module 1.2">Module 1.2</a>
+      <h3>Electrical Engineering Foundations for Robotics</h3>
+      <p class="format">Practical · Electrical</p>
+      <p><strong>Learning goal.</strong> Relate voltage, current, resistance and power to robot components. Read a low-voltage circuit diagram and identify its supply, load and protection.</p>
+      <p><strong>Suggested activity.</strong> Build or simulate a low-voltage circuit. Predict and measure current, then explain any difference.</p>
+    </li>
+    <li class="module" id="module-1-3">
+      <a class="module-id" href="#module-1-3" aria-label="Link to module 1.3">Module 1.3</a>
+      <h3>Mechanical Engineering Principles — Structures, Mechanisms &amp; Materials</h3>
+      <p class="format">Practical · Mechanical</p>
+      <p><strong>Learning goal.</strong> Explain how loads, material selection, joints and transmission mechanisms affect a robot’s structure and motion.</p>
+      <p><strong>Suggested activity.</strong> Model a linkage or gear train. Estimate its mechanical advantage and compare it with a measured or simulated result.</p>
+    </li>
+    <li class="module" id="module-1-4">
+      <a class="module-id" href="#module-1-4" aria-label="Link to module 1.4">Module 1.4</a>
+      <h3>Electronics Engineering — Digital Systems, Microcontrollers &amp; Embedded Control</h3>
+      <p class="format">Practical · Electronics</p>
+      <p><strong>Learning goal.</strong> Use digital I/O, timers and pulse-width modulation to connect a microcontroller to sensors and actuators.</p>
+      <p><strong>Suggested activity.</strong> Read a switch and vary an indicator’s brightness with PWM. Record the duty cycle and observed response.</p>
+    </li>
+    <li class="module" id="module-1-5">
+      <a class="module-id" href="#module-1-5" aria-label="Link to module 1.5">Module 1.5</a>
+      <h3>Computer Engineering — Architecture, Programming &amp; Software Fundamentals</h3>
+      <p class="format">Practical · Computer engineering</p>
+      <p><strong>Learning goal.</strong> Trace data through a processor, memory and I/O. Use functions, state and basic debugging to structure robot software.</p>
+      <p><strong>Suggested activity.</strong> Write and test a small state machine that moves through idle, run and fault states using simulated inputs.</p>
+    </li>
+    <li class="module" id="module-1-6">
+      <a class="module-id" href="#module-1-6" aria-label="Link to module 1.6">Module 1.6</a>
+      <h3>IT Engineering — Networks, Databases &amp; Information Systems for Robotics</h3>
+      <p class="format">Theory · IT engineering</p>
+      <p><strong>Learning goal.</strong> Describe how addressing, messaging and data storage support robot monitoring and information systems.</p>
+      <p><strong>Suggested activity.</strong> Sketch a telemetry pipeline. Define a record for timestamp, robot ID, sensor reading and status, then write a query for recent faults.</p>
+    </li>
+    <li class="module" id="module-1-7">
+      <a class="module-id" href="#module-1-7" aria-label="Link to module 1.7">Module 1.7</a>
+      <h3>Sensors &amp; Actuators — The Robot's Senses and Muscles</h3>
+      <p class="format">Practical · Electronics, electrical and mechanical</p>
+      <p><strong>Learning goal.</strong> Compare encoders, range sensors and inertial sensors with motors and other actuators. Explain how feedback links sensing to motion.</p>
+      <p><strong>Suggested activity.</strong> Calibrate one sensor and log its readings while commanding an actuator. Identify noise, bias and response delay.</p>
+    </li>
+    <li class="module" id="module-1-8">
+      <a class="module-id" href="#module-1-8" aria-label="Link to module 1.8">Module 1.8</a>
+      <h3>Robot Assembly &amp; First Motion — Multi-Robot Capstone Project</h3>
+      <p class="format">Practical · All robot types</p>
+      <p><strong>Learning goal.</strong> Integrate the mechanical structure, power, embedded code and sensors needed for a robot’s first motion.</p>
+      <p><strong>Suggested activity.</strong> Assemble a robot or its simulation, then show a repeatable motion. Compare the bring-up checks with those for a second robot type.</p>
+    </li>
+  </ol>
+</section>
+<section class="stage" id="stage-2" aria-labelledby="stage-2-title">
+  <header class="stage-heading">
+    <p class="eyebrow">Stage 2</p>
+    <h2 id="stage-2-title">Intermediate Level — Robotics</h2>
+    <ul class="facts"><li>10 modules</li><li>Builds on Basic Level</li><li>70% practical · 30% theory</li></ul>
+  </header>
+  <ol class="modules">
+    <li class="module" id="module-2-1">
+      <a class="module-id" href="#module-2-1" aria-label="Link to module 2.1">Module 2.1</a>
+      <h3>Robot Kinematics — Forward &amp; Inverse Kinematics for All Configurations</h3>
+      <p class="format">Theory · Mechanical and computer engineering</p>
+      <p><strong>Learning goal.</strong> Use joint coordinates and reference frames to compute an end-effector pose. Explain workspace limits and multiple inverse solutions.</p>
+      <p><strong>Suggested activity.</strong> Solve a planar two-link arm problem and verify each valid inverse solution by substituting it into the forward model.</p>
+    </li>
+    <li class="module" id="module-2-2">
+      <a class="module-id" href="#module-2-2" aria-label="Link to module 2.2">Module 2.2</a>
+      <h3>Robot Dynamics — Forces, Energy, and Motion Control</h3>
+      <p class="format">Theory · Mechanical and electrical</p>
+      <p><strong>Learning goal.</strong> Relate inertia, gravity and acceleration to the forces and torques required for robot motion.</p>
+      <p><strong>Suggested activity.</strong> Estimate the torque needed to hold a horizontal arm with a payload. Compare it with the torque required during acceleration in simulation.</p>
+    </li>
+    <li class="module" id="module-2-3">
+      <a class="module-id" href="#module-2-3" aria-label="Link to module 2.3">Module 2.3</a>
+      <h3>Control Systems — PID, Trajectory Generation &amp; Advanced Control</h3>
+      <p class="format">Practical · Electronics and computer engineering</p>
+      <p><strong>Learning goal.</strong> Connect feedback, PID gains and trajectory limits to tracking error, overshoot and settling time.</p>
+      <p><strong>Suggested activity.</strong> Tune a simulated joint controller and compare step and trajectory responses before and after tuning.</p>
+    </li>
+    <li class="module" id="module-2-4">
+      <a class="module-id" href="#module-2-4" aria-label="Link to module 2.4">Module 2.4</a>
+      <h3>Robot Programming — Multi-Platform, Multi-Language Proficiency</h3>
+      <p class="format">Practical · Computer engineering and electronics</p>
+      <p><strong>Learning goal.</strong> Represent robot tasks as reusable sequences, with consistent coordinate frames, I/O and fault recovery across platforms.</p>
+      <p><strong>Suggested activity.</strong> Implement the same simulated pick-and-place sequence through two platform interfaces and document the differences.</p>
+    </li>
+    <li class="module" id="module-2-5">
+      <a class="module-id" href="#module-2-5" aria-label="Link to module 2.5">Module 2.5</a>
+      <h3>End Effectors, Tooling &amp; Manipulation for All Robot Categories</h3>
+      <p class="format">Practical · Mechanical and electronics</p>
+      <p><strong>Learning goal.</strong> Match grippers and tooling to object geometry, material, payload and the precision a task requires.</p>
+      <p><strong>Suggested activity.</strong> Compare two grasp or tooling options for a set of objects. Test the chosen option in a simulator or training fixture and record failure cases.</p>
+    </li>
+    <li class="module" id="module-2-6">
+      <a class="module-id" href="#module-2-6" aria-label="Link to module 2.6">Module 2.6</a>
+      <h3>PLC Integration &amp; Industrial Automation Architecture</h3>
+      <p class="format">Practical · Electrical and IT engineering</p>
+      <p><strong>Learning goal.</strong> Explain PLC scan cycles, industrial I/O and the handshakes that coordinate a robot with a production cell.</p>
+      <p><strong>Suggested activity.</strong> Simulate a PLC and robot using ready, start, complete and fault signals. Test cycle completion and timeout recovery.</p>
+    </li>
+    <li class="module" id="module-2-7">
+      <a class="module-id" href="#module-2-7" aria-label="Link to module 2.7">Module 2.7</a>
+      <h3>Machine Vision — 2D/3D Perception for Robot Guidance</h3>
+      <p class="format">Practical · Computer engineering and electronics</p>
+      <p><strong>Learning goal.</strong> Explain how camera calibration, depth and coordinate transforms turn image observations into robot targets.</p>
+      <p><strong>Suggested activity.</strong> Calibrate a camera or use a calibrated dataset. Estimate a target pose and check the position error in the robot frame.</p>
+    </li>
+    <li class="module" id="module-2-8">
+      <a class="module-id" href="#module-2-8" aria-label="Link to module 2.8">Module 2.8</a>
+      <h3>HMI/SCADA Design — Human-Robot Interface Engineering</h3>
+      <p class="format">Practical · IT and computer engineering</p>
+      <p><strong>Learning goal.</strong> Design operator screens and supervisory views for robot state, alarms and production data.</p>
+      <p><strong>Suggested activity.</strong> Build a mock HMI or SCADA view for a simulated cell. Walk through start-up, a fault and recovery from the operator’s perspective.</p>
+    </li>
+    <li class="module" id="module-2-9">
+      <a class="module-id" href="#module-2-9" aria-label="Link to module 2.9">Module 2.9</a>
+      <h3>ROS 2 — Robot Operating System for Modern Robotics</h3>
+      <p class="format">Practical · Computer and IT engineering</p>
+      <p><strong>Learning goal.</strong> Use nodes, topics, services, actions and coordinate transforms to connect robot components in ROS 2.</p>
+      <p><strong>Suggested activity.</strong> Run a mobile robot in simulation. Inspect sensor topics and transforms, then send a navigation goal and review the result.</p>
+    </li>
+    <li class="module" id="module-2-10">
+      <a class="module-id" href="#module-2-10" aria-label="Link to module 2.10">Module 2.10</a>
+      <h3>Intelligent Robot Integration — Cross-Domain Capstone Project</h3>
+      <p class="format">Practical · All robot types and disciplines</p>
+      <p><strong>Learning goal.</strong> Integrate perception, control, automation and operator feedback into a coordinated robotic system.</p>
+      <p><strong>Suggested activity.</strong> Build a simulated cell that detects, handles and tracks objects. Demonstrate a normal cycle and a fault, then report cycle time and success rate.</p>
+    </li>
+  </ol>
+</section>
+<section class="stage" id="stage-3" aria-labelledby="stage-3-title">
+  <header class="stage-heading">
+    <p class="eyebrow">Stage 3</p>
+    <h2 id="stage-3-title">Advanced Level — Data and Artificial Intelligence in Robotics</h2>
+    <ul class="facts"><li>6 modules</li><li>Builds on Basic Level</li><li>70% practical · 30% theory</li></ul>
+  </header>
+  <ol class="modules">
+    <li class="module" id="module-3-1">
+      <a class="module-id" href="#module-3-1" aria-label="Link to module 3.1">Module 3.1</a>
+      <h3>Fundamentals of Machine Learning</h3>
+      <p><strong>Learning goal.</strong> Distinguish classification, regression and clustering. Use train, validation and test splits to evaluate a model against a baseline.</p>
+      <p><strong>Suggested activity.</strong> Train a classifier on robot sensor logs. Split by run, report test performance and inspect the errors.</p>
+    </li>
+    <li class="module" id="module-3-2">
+      <a class="module-id" href="#module-3-2" aria-label="Link to module 3.2">Module 3.2</a>
+      <h3>Robotic Systems</h3>
+      <p><strong>Learning goal.</strong> Map the flow of information between perception, state estimation, planning, control and actuation.</p>
+      <p><strong>Suggested activity.</strong> Trace a mobile robot’s behaviour in simulation. Introduce a delayed sensor measurement and measure how it affects tracking.</p>
+    </li>
+    <li class="module" id="module-3-3">
+      <a class="module-id" href="#module-3-3" aria-label="Link to module 3.3">Module 3.3</a>
+      <h3>Computer Vision I</h3>
+      <p><strong>Learning goal.</strong> Use filtering, thresholding, features and basic detection to extract relevant information from images.</p>
+      <p><strong>Suggested activity.</strong> Build a simple object-detection pipeline and compare its performance across different lighting and viewpoints.</p>
+    </li>
+    <li class="module" id="module-3-4">
+      <a class="module-id" href="#module-3-4" aria-label="Link to module 3.4">Module 3.4</a>
+      <h3>Ethics of AI and Robotics</h3>
+      <p><strong>Learning goal.</strong> Evaluate robotic systems for safety, privacy, fairness, accountability and the role of human oversight.</p>
+      <p><strong>Suggested activity.</strong> Write a case assessment for a vision-guided robot in a shared workspace. Identify affected people, likely failures and mitigations.</p>
+    </li>
+    <li class="module" id="module-3-5">
+      <a class="module-id" href="#module-3-5" aria-label="Link to module 3.5">Module 3.5</a>
+      <h3>Artificial Intelligence and Data Analytics for Engineers</h3>
+      <p><strong>Learning goal.</strong> Turn engineering data into features, visualizations and performance indicators for a decision.</p>
+      <p><strong>Suggested activity.</strong> Use robot logs to investigate an engineering question. Clean the data, compare a baseline and quantify uncertainty or error.</p>
+    </li>
+    <li class="module" id="module-3-6">
+      <a class="module-id" href="#module-3-6" aria-label="Link to module 3.6">Module 3.6</a>
+      <h3>Robotic Sensor Systems</h3>
+      <p><strong>Learning goal.</strong> Compare sensor range, resolution, sampling, calibration and uncertainty. Explain why timestamps and reference frames matter for sensor fusion.</p>
+      <p><strong>Suggested activity.</strong> Estimate a robot’s motion from wheel encoder and inertial data. Compare the combined estimate with each sensor alone using a reference trajectory.</p>
+    </li>
+  </ol>
+</section>
+    </div>
+  </main>
+  <footer>
+    <div class="wrap">
+      <p>Module sequence and stage requirements follow the Robotics Training Curriculum.</p>
+      <p><a href="../#robotics-examples">Robotics worked examples</a> · <a href="../#curriculum">Teaching curriculum overview</a></p>
+    </div>
+  </footer>
+</body>
+</html>
