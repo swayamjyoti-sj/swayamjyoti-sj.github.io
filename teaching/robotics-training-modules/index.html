@@ -48,6 +48,34 @@
     footer { border-top: 1px solid var(--line); padding-block: 1.5rem; color: var(--muted); }
     footer p { margin: .4rem 0; }
     @media (max-width: 44rem) { .modules { grid-template-columns: 1fr; } }
+
+    .module-resource { margin-top: .8rem; border: 1px solid var(--line); border-radius: .6rem; }
+    .module-resource > summary { cursor: pointer; color: var(--stage); font-weight: 700; padding: .55rem .75rem; }
+    .module-resource > summary:hover, .deck-nav button:hover:not(:disabled) { background: var(--wash); }
+    .module-resource > summary:focus-visible, .deck-nav button:focus-visible { outline: 3px solid var(--blue); outline-offset: 3px; }
+    .deck-body, .video-body { padding: .15rem .65rem .65rem; }
+    .slide { border-radius: .4rem; background: #f5f8fc; border: 1px solid var(--line); padding: clamp(.8rem, 3vw, 1.15rem); }
+    .slide + .slide { margin-top: .5rem; }
+    .slide[hidden], .deck-nav[hidden] { display: none; }
+    .slide h4 { margin: 0 0 .45rem; line-height: 1.25; font-size: 1.07rem; }
+    .slide .equation { background: white; border-inline-start: 3px solid var(--stage); padding: .65rem; font: 1rem/1.5 Georgia, serif; overflow-wrap: anywhere; }
+    .lesson-figure { margin: .75rem 0 0; }
+    .figure-flow { list-style: none; padding: 0; margin: 0; display: flex; flex-wrap: wrap; gap: .45rem; align-items: center; }
+    .figure-flow li { display: flex; align-items: center; gap: .45rem; min-width: 0; }
+    .figure-flow span { border: 1px solid var(--line); background: white; padding: .35rem .5rem; border-radius: .35rem; font-size: .86rem; font-weight: 700; }
+    .figure-arrow { color: var(--stage); }
+    .lesson-figure figcaption { margin-top: .5rem; font-size: .9rem; color: var(--muted); }
+    .figure-bars { list-style: none; margin: 0; padding: 0; display: grid; gap: .45rem; font-size: .85rem; }
+    .bar-track { display: block; height: .55rem; background: #dce5f2; border-radius: .4rem; overflow: hidden; }
+    .bar-fill { display: block; height: 100%; background: var(--stage); }
+    .pixel-row { display: flex; flex-wrap: wrap; gap: .3rem; }
+    .pixel-row span { display: grid; place-items: center; width: 2rem; height: 2rem; border: 1px solid var(--line); font-size: .78rem; }
+    .deck-nav { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: .4rem; margin-top: .55rem; font-size: .84rem; }
+    .deck-nav button { border: 1px solid var(--line); border-radius: .35rem; color: var(--stage); background: white; padding: .35rem .55rem; cursor: pointer; font: inherit; }
+    .deck-nav button:disabled { color: var(--muted); cursor: default; opacity: .7; }
+    .video-slot:empty { display: none; }
+    .video-slot iframe { display: block; width: 100%; aspect-ratio: 16 / 9; border: 0; border-radius: .35rem; background: var(--ink); }
+    .video-body > p { font-size: .9rem; }
   </style>
 </head>
 <body>
@@ -62,7 +90,7 @@
       <div class="wrap">
         <p class="eyebrow">Extended robotics curriculum</p>
         <h1>Robotics Training Modules</h1>
-        <p class="lead">Follow 24 modules from engineering foundations and first robot motion to system integration, machine learning and robotic perception. Each module includes a learning goal and a suggested activity.</p>
+        <p class="lead">Follow 24 modules from engineering foundations and first robot motion to system integration, machine learning and robotic perception. Each module includes a learning goal, a suggested activity, presentation slides and a video.</p>
         <nav class="stage-nav" aria-label="Curriculum stages">
           <a href="#stage-1">1. Basic robotics</a>
           <a href="#stage-2">2. Intermediate robotics</a>
@@ -84,6 +112,26 @@
       <p class="format">Theory · All robot types</p>
       <p><strong>Learning goal.</strong> Compare industrial, collaborative, mobile, humanoid, service and field robots. Trace the sensing, decision and actuation loop in each.</p>
       <p><strong>Suggested activity.</strong> Choose a robot for three different tasks and explain how its mobility, payload and working environment affect the choice.</p>
+      <details class="module-resource lesson-deck">
+        <summary>Presentation slides</summary>
+        <div class="deck-body">
+          <section class="slide"><h4>How a mobile robot decides when to stop</h4><figure class="lesson-figure"><ol class="figure-flow"><li><span>Range sensor</span></li><li><b class="figure-arrow" aria-hidden="true">→</b><span>Controller</span></li><li><b class="figure-arrow" aria-hidden="true">→</b><span>Wheel drive</span></li></ol><figcaption>A sensor reports clearance, the controller compares it with a threshold, and the drive executes the command.</figcaption></figure></section>
+          <section class="slide"><h4>Equation and assumptions</h4><p class="equation">Total response time = sensing time + computation time + actuation delay</p><p>Measure all three intervals in the same units. At constant speed, distance during the delay is speed × response time.</p></section>
+          <section class="slide"><h4>Worked numerical example</h4><p>A delivery robot travels at 0.5 m/s. Its sensing, computing and actuation delays are 20, 10 and 50 ms.</p><p><strong>Solution.</strong> Response time = 20 + 10 + 50 = 80 ms = 0.080 s. The robot travels 0.5 × 0.080 = 0.040 m during this delay. Braking adds further distance.</p></section>
+          <div class="deck-nav" hidden>
+            <button type="button" aria-label="Previous slide">Previous</button>
+            <button type="button" aria-label="Next slide">Next</button>
+            <span role="status"></span>
+          </div>
+        </div>
+      </details>
+      <details class="module-resource lesson-video">
+        <summary>Video</summary>
+        <div class="video-body">
+          <div class="video-slot" data-src="https://www.youtube-nocookie.com/embed/6h1KUzxp2V4" data-title="Every Type of Robot Explained"></div>
+          <p><a href="https://www.youtube.com/watch?v=6h1KUzxp2V4">Watch on YouTube. Every Type of Robot Explained</a></p>
+        </div>
+      </details>
     </li>
     <li class="module" id="module-1-2">
       <a class="module-id" href="#module-1-2" aria-label="Link to module 1.2">Module 1.2</a>
@@ -91,6 +139,26 @@
       <p class="format">Practical · Electrical</p>
       <p><strong>Learning goal.</strong> Relate voltage, current, resistance and power to robot components. Read a low-voltage circuit diagram and identify its supply, load and protection.</p>
       <p><strong>Suggested activity.</strong> Build or simulate a low-voltage circuit. Predict and measure current, then explain any difference.</p>
+      <details class="module-resource lesson-deck">
+        <summary>Presentation slides</summary>
+        <div class="deck-body">
+          <section class="slide"><h4>Electrical load on a robot supply</h4><figure class="lesson-figure"><ol class="figure-flow"><li><span>12 V supply</span></li><li><b class="figure-arrow" aria-hidden="true">→</b><span>24 Ω equivalent load</span></li><li><b class="figure-arrow" aria-hidden="true">→</b><span>Return to supply</span></li></ol><figcaption>The load completes the circuit and draws current from the supply.</figcaption></figure></section>
+          <section class="slide"><h4>Equation and assumptions</h4><p class="equation">I = V / R; P = VI</p><p>I is current in amperes, V is voltage in volts, R is resistance in ohms and P is power in watts.</p></section>
+          <section class="slide"><h4>Worked numerical example</h4><p>An equivalent resistive load of 24 Ω is connected across 12 V. Find current and power.</p><p><strong>Solution.</strong> I = 12/24 = 0.50 A. P = 12 × 0.50 = 6.0 W. A motor model needs additional terms for changing speed and load.</p></section>
+          <div class="deck-nav" hidden>
+            <button type="button" aria-label="Previous slide">Previous</button>
+            <button type="button" aria-label="Next slide">Next</button>
+            <span role="status"></span>
+          </div>
+        </div>
+      </details>
+      <details class="module-resource lesson-video">
+        <summary>Video</summary>
+        <div class="video-body">
+          <div class="video-slot" data-src="https://www.youtube-nocookie.com/embed/FuIn1L3qeqI" data-title="Ohm’s law · Khan Academy"></div>
+          <p><a href="https://www.youtube.com/watch?v=FuIn1L3qeqI">Watch on YouTube. Ohm’s law · Khan Academy</a></p>
+        </div>
+      </details>
     </li>
     <li class="module" id="module-1-3">
       <a class="module-id" href="#module-1-3" aria-label="Link to module 1.3">Module 1.3</a>
@@ -98,6 +166,26 @@
       <p class="format">Practical · Mechanical</p>
       <p><strong>Learning goal.</strong> Explain how loads, material selection, joints and transmission mechanisms affect a robot’s structure and motion.</p>
       <p><strong>Suggested activity.</strong> Model a linkage or gear train. Estimate its mechanical advantage and compare it with a measured or simulated result.</p>
+      <details class="module-resource lesson-deck">
+        <summary>Presentation slides</summary>
+        <div class="deck-body">
+          <section class="slide"><h4>Speed and torque through a gearbox</h4><figure class="lesson-figure"><ol class="figure-flow"><li><span>Motor shaft</span></li><li><b class="figure-arrow" aria-hidden="true">→</b><span>20:1 reduction</span></li><li><b class="figure-arrow" aria-hidden="true">→</b><span>Output shaft</span></li></ol><figcaption>A reduction trades shaft speed for torque. Transmission losses reduce the ideal torque gain.</figcaption></figure></section>
+          <section class="slide"><h4>Equation and assumptions</h4><p class="equation">nₒ = nᵢ/G; τₒ = ηGτᵢ</p><p>G is the reduction ratio and η is transmission efficiency. Use the same speed units on both shafts.</p></section>
+          <section class="slide"><h4>Worked numerical example</h4><p>A motor turns at 3,000 rpm and delivers 0.08 N·m. The reduction is 20:1 at 75% efficiency.</p><p><strong>Solution.</strong> Output speed = 3,000/20 = 150 rpm. Output torque = 0.75 × 20 × 0.08 = 1.20 N·m.</p></section>
+          <div class="deck-nav" hidden>
+            <button type="button" aria-label="Previous slide">Previous</button>
+            <button type="button" aria-label="Next slide">Next</button>
+            <span role="status"></span>
+          </div>
+        </div>
+      </details>
+      <details class="module-resource lesson-video">
+        <summary>Video</summary>
+        <div class="video-body">
+          <div class="video-slot" data-src="https://www.youtube-nocookie.com/embed/bp9HsysRu-M" data-title="Gearbox development for a quadruped"></div>
+          <p><a href="https://www.youtube.com/watch?v=bp9HsysRu-M">Watch on YouTube. Gearbox development for a quadruped</a></p>
+        </div>
+      </details>
     </li>
     <li class="module" id="module-1-4">
       <a class="module-id" href="#module-1-4" aria-label="Link to module 1.4">Module 1.4</a>
@@ -105,6 +193,26 @@
       <p class="format">Practical · Electronics</p>
       <p><strong>Learning goal.</strong> Use digital I/O, timers and pulse-width modulation to connect a microcontroller to sensors and actuators.</p>
       <p><strong>Suggested activity.</strong> Read a switch and vary an indicator’s brightness with PWM. Record the duty cycle and observed response.</p>
+      <details class="module-resource lesson-deck">
+        <summary>Presentation slides</summary>
+        <div class="deck-body">
+          <section class="slide"><h4>Pulse-width modulation</h4><figure class="lesson-figure"><ul class="figure-bars"><li>High · 0.70 ms<span class="bar-track" aria-hidden="true"><span class="bar-fill" style="width:35%"></span></span></li><li>Low · 1.30 ms<span class="bar-track" aria-hidden="true"><span class="bar-fill" style="width:65%"></span></span></li></ul><figcaption>One PWM period consists of an on interval followed by an off interval.</figcaption></figure></section>
+          <section class="slide"><h4>Equation and assumptions</h4><p class="equation">T = 1/f; D = tₒₙ/T; V̄ = DVₕ + (1 − D)Vₗ</p><p>D is the duty cycle expressed as a fraction. The last expression gives mean voltage for ideal two-level switching.</p></section>
+          <section class="slide"><h4>Worked numerical example</h4><p>The output toggles between 12 V and 0 V at 500 Hz with a 35% duty cycle.</p><p><strong>Solution.</strong> T = 1/500 = 2.0 ms. On-time = 0.35 × 2.0 = 0.70 ms. Mean voltage = 0.35 × 12 = 4.2 V.</p></section>
+          <div class="deck-nav" hidden>
+            <button type="button" aria-label="Previous slide">Previous</button>
+            <button type="button" aria-label="Next slide">Next</button>
+            <span role="status"></span>
+          </div>
+        </div>
+      </details>
+      <details class="module-resource lesson-video">
+        <summary>Video</summary>
+        <div class="video-body">
+          <div class="video-slot" data-src="https://www.youtube-nocookie.com/embed/I7IFsQ4tQU8" data-title="PWM on an Arduino robot car"></div>
+          <p><a href="https://www.youtube.com/watch?v=I7IFsQ4tQU8">Watch on YouTube. PWM on an Arduino robot car</a></p>
+        </div>
+      </details>
     </li>
     <li class="module" id="module-1-5">
       <a class="module-id" href="#module-1-5" aria-label="Link to module 1.5">Module 1.5</a>
@@ -112,6 +220,26 @@
       <p class="format">Practical · Computer engineering</p>
       <p><strong>Learning goal.</strong> Trace data through a processor, memory and I/O. Use functions, state and basic debugging to structure robot software.</p>
       <p><strong>Suggested activity.</strong> Write and test a small state machine that moves through idle, run and fault states using simulated inputs.</p>
+      <details class="module-resource lesson-deck">
+        <summary>Presentation slides</summary>
+        <div class="deck-body">
+          <section class="slide"><h4>Timing a robot state machine</h4><figure class="lesson-figure"><ol class="figure-flow"><li><span>Idle</span></li><li><b class="figure-arrow" aria-hidden="true">→</b><span>Run</span></li><li><b class="figure-arrow" aria-hidden="true">→</b><span>Fault</span></li></ol><figcaption>A start event enters Run. A timeout can move Run to Fault. A reset returns the machine to Idle.</figcaption></figure></section>
+          <section class="slide"><h4>Equation and assumptions</h4><p class="equation">N = fₛt</p><p>N is the number of fixed-rate updates in a timeout of t seconds, assuming an integer product and a regular update period.</p></section>
+          <section class="slide"><h4>Worked numerical example</h4><p>The controller updates at 100 Hz and allows a motion up to 0.25 s.</p><p><strong>Solution.</strong> N = 100 × 0.25 = 25 updates. Store the start tick and compare elapsed ticks with 25.</p></section>
+          <div class="deck-nav" hidden>
+            <button type="button" aria-label="Previous slide">Previous</button>
+            <button type="button" aria-label="Next slide">Next</button>
+            <span role="status"></span>
+          </div>
+        </div>
+      </details>
+      <details class="module-resource lesson-video">
+        <summary>Video</summary>
+        <div class="video-body">
+          <div class="video-slot" data-src="https://www.youtube-nocookie.com/embed/TRgUtG_C3FI" data-title="Arduino finite state machine implementation"></div>
+          <p><a href="https://www.youtube.com/watch?v=TRgUtG_C3FI">Watch on YouTube. Arduino finite state machine implementation</a></p>
+        </div>
+      </details>
     </li>
     <li class="module" id="module-1-6">
       <a class="module-id" href="#module-1-6" aria-label="Link to module 1.6">Module 1.6</a>
@@ -119,6 +247,26 @@
       <p class="format">Theory · IT engineering</p>
       <p><strong>Learning goal.</strong> Describe how addressing, messaging and data storage support robot monitoring and information systems.</p>
       <p><strong>Suggested activity.</strong> Sketch a telemetry pipeline. Define a record for timestamp, robot ID, sensor reading and status, then write a query for recent faults.</p>
+      <details class="module-resource lesson-deck">
+        <summary>Presentation slides</summary>
+        <div class="deck-body">
+          <section class="slide"><h4>Sizing a telemetry stream</h4><figure class="lesson-figure"><ol class="figure-flow"><li><span>Robot sensors</span></li><li><b class="figure-arrow" aria-hidden="true">→</b><span>Message broker</span></li><li><b class="figure-arrow" aria-hidden="true">→</b><span>Telemetry database</span></li></ol><figcaption>Robots publish time-stamped readings. A subscriber stores readings for queries and diagnostics.</figcaption></figure></section>
+          <section class="slide"><h4>Equation and assumptions</h4><p class="equation">Payload rate = robot count × samples/s × bytes/sample</p><p>Network usage also includes protocol overhead. Database storage depends on its encoding, indexes and retention.</p></section>
+          <section class="slide"><h4>Worked numerical example</h4><p>Four robots publish 30 samples/s each with 40 payload bytes per sample.</p><p><strong>Solution.</strong> Payload rate = 4 × 30 × 40 = 4,800 B/s. Ten minutes produce 2.88 MB of payload before overhead.</p></section>
+          <div class="deck-nav" hidden>
+            <button type="button" aria-label="Previous slide">Previous</button>
+            <button type="button" aria-label="Next slide">Next</button>
+            <span role="status"></span>
+          </div>
+        </div>
+      </details>
+      <details class="module-resource lesson-video">
+        <summary>Video</summary>
+        <div class="video-body">
+          <div class="video-slot" data-src="https://www.youtube-nocookie.com/embed/LTAm1R_4YYE" data-title="What is MQTT?"></div>
+          <p><a href="https://www.youtube.com/watch?v=LTAm1R_4YYE">Watch on YouTube. What is MQTT?</a></p>
+        </div>
+      </details>
     </li>
     <li class="module" id="module-1-7">
       <a class="module-id" href="#module-1-7" aria-label="Link to module 1.7">Module 1.7</a>
@@ -126,6 +274,26 @@
       <p class="format">Practical · Electronics, electrical and mechanical</p>
       <p><strong>Learning goal.</strong> Compare encoders, range sensors and inertial sensors with motors and other actuators. Explain how feedback links sensing to motion.</p>
       <p><strong>Suggested activity.</strong> Calibrate one sensor and log its readings while commanding an actuator. Identify noise, bias and response delay.</p>
+      <details class="module-resource lesson-deck">
+        <summary>Presentation slides</summary>
+        <div class="deck-body">
+          <section class="slide"><h4>Ultrasonic time of flight</h4><figure class="lesson-figure"><ol class="figure-flow"><li><span>Transmit pulse</span></li><li><b class="figure-arrow" aria-hidden="true">→</b><span>Echo off target</span></li><li><b class="figure-arrow" aria-hidden="true">→</b><span>Receive echo</span></li></ol><figcaption>The measured interval includes sound travelling to the target and returning to the sensor.</figcaption></figure></section>
+          <section class="slide"><h4>Equation and assumptions</h4><p class="equation">d = ct/2</p><p>d is range, c is the speed of sound, and t is the round-trip travel time.</p></section>
+          <section class="slide"><h4>Worked numerical example</h4><p>An echo arrives 4.0 ms after transmission. Use a sound speed of 343 m/s.</p><p><strong>Solution.</strong> d = 343 × 0.0040/2 = 0.686 m. Air temperature affects the assumed sound speed.</p></section>
+          <div class="deck-nav" hidden>
+            <button type="button" aria-label="Previous slide">Previous</button>
+            <button type="button" aria-label="Next slide">Next</button>
+            <span role="status"></span>
+          </div>
+        </div>
+      </details>
+      <details class="module-resource lesson-video">
+        <summary>Video</summary>
+        <div class="video-body">
+          <div class="video-slot" data-src="https://www.youtube-nocookie.com/embed/j9lCIa1jRCc" data-title="Ultrasonic obstacle avoidance on a robot car"></div>
+          <p><a href="https://www.youtube.com/watch?v=j9lCIa1jRCc">Watch on YouTube. Ultrasonic obstacle avoidance on a robot car</a></p>
+        </div>
+      </details>
     </li>
     <li class="module" id="module-1-8">
       <a class="module-id" href="#module-1-8" aria-label="Link to module 1.8">Module 1.8</a>
@@ -133,6 +301,26 @@
       <p class="format">Practical · All robot types</p>
       <p><strong>Learning goal.</strong> Integrate the mechanical structure, power, embedded code and sensors needed for a robot’s first motion.</p>
       <p><strong>Suggested activity.</strong> Assemble a robot or its simulation, then show a repeatable motion. Compare the bring-up checks with those for a second robot type.</p>
+      <details class="module-resource lesson-deck">
+        <summary>Presentation slides</summary>
+        <div class="deck-body">
+          <section class="slide"><h4>First motion with differential drive</h4><figure class="lesson-figure"><ol class="figure-flow"><li><span>Left wheel: 0.20 m/s</span></li><li><b class="figure-arrow" aria-hidden="true">·</b><span>Track width: 0.40 m</span></li><li><b class="figure-arrow" aria-hidden="true">·</b><span>Right wheel: 0.40 m/s</span></li></ol><figcaption>Two wheels mounted on a common axis steer by running at different speeds.</figcaption></figure></section>
+          <section class="slide"><h4>Equation and assumptions</h4><p class="equation">v = (vᵣ + vₗ)/2; ω = (vᵣ − vₗ)/b</p><p>v is forward speed, ω is yaw rate and b is wheel separation. This model assumes rolling without slipping.</p></section>
+          <section class="slide"><h4>Worked numerical example</h4><p>Command the left and right wheels at 0.20 and 0.40 m/s on a robot with a 0.40 m track.</p><p><strong>Solution.</strong> v = 0.30 m/s and ω = 0.50 rad/s. The ideal turn radius is v/ω = 0.60 m.</p></section>
+          <div class="deck-nav" hidden>
+            <button type="button" aria-label="Previous slide">Previous</button>
+            <button type="button" aria-label="Next slide">Next</button>
+            <span role="status"></span>
+          </div>
+        </div>
+      </details>
+      <details class="module-resource lesson-video">
+        <summary>Video</summary>
+        <div class="video-body">
+          <div class="video-slot" data-src="https://www.youtube-nocookie.com/embed/T0I0ivh30qQ" data-title="Differential-drive motion on TurtleBot3"></div>
+          <p><a href="https://www.youtube.com/watch?v=T0I0ivh30qQ">Watch on YouTube. Differential-drive motion on TurtleBot3</a></p>
+        </div>
+      </details>
     </li>
   </ol>
 </section>
@@ -149,6 +337,26 @@
       <p class="format">Theory · Mechanical and computer engineering</p>
       <p><strong>Learning goal.</strong> Use joint coordinates and reference frames to compute an end-effector pose. Explain workspace limits and multiple inverse solutions.</p>
       <p><strong>Suggested activity.</strong> Solve a planar two-link arm problem and verify each valid inverse solution by substituting it into the forward model.</p>
+      <details class="module-resource lesson-deck">
+        <summary>Presentation slides</summary>
+        <div class="deck-body">
+          <section class="slide"><h4>Forward kinematics of a planar arm</h4><figure class="lesson-figure"><ol class="figure-flow"><li><span>Base joint q₁</span></li><li><b class="figure-arrow" aria-hidden="true">→</b><span>Elbow joint q₂</span></li><li><b class="figure-arrow" aria-hidden="true">→</b><span>Tool point (x, y)</span></li></ol><figcaption>The first link is oriented at q₁. The second link is oriented at the sum q₁ + q₂.</figcaption></figure></section>
+          <section class="slide"><h4>Equation and assumptions</h4><p class="equation">x = L₁ cos q₁ + L₂ cos(q₁ + q₂); y = L₁ sin q₁ + L₂ sin(q₁ + q₂)</p><p>L₁ and L₂ are link lengths. Use one consistent angle unit. Inverse kinematics starts from (x, y) and solves for joint angles.</p></section>
+          <section class="slide"><h4>Worked numerical example</h4><p>Let L₁ = 0.40 m, L₂ = 0.30 m, q₁ = 0° and q₂ = 90°.</p><p><strong>Solution.</strong> x = 0.40 + 0 = 0.40 m. y = 0 + 0.30 = 0.30 m. Check the result by sketching the second link pointing straight up.</p></section>
+          <div class="deck-nav" hidden>
+            <button type="button" aria-label="Previous slide">Previous</button>
+            <button type="button" aria-label="Next slide">Next</button>
+            <span role="status"></span>
+          </div>
+        </div>
+      </details>
+      <details class="module-resource lesson-video">
+        <summary>Video</summary>
+        <div class="video-body">
+          <div class="video-slot" data-src="https://www.youtube-nocookie.com/embed/1QHJksTrk8s?start=1224" data-title="Forward kinematics on an Arduino SCARA arm"></div>
+          <p><a href="https://www.youtube.com/watch?v=1QHJksTrk8s&amp;t=1224s">Watch on YouTube. Forward kinematics on an Arduino SCARA arm</a></p>
+        </div>
+      </details>
     </li>
     <li class="module" id="module-2-2">
       <a class="module-id" href="#module-2-2" aria-label="Link to module 2.2">Module 2.2</a>
@@ -156,6 +364,26 @@
       <p class="format">Theory · Mechanical and electrical</p>
       <p><strong>Learning goal.</strong> Relate inertia, gravity and acceleration to the forces and torques required for robot motion.</p>
       <p><strong>Suggested activity.</strong> Estimate the torque needed to hold a horizontal arm with a payload. Compare it with the torque required during acceleration in simulation.</p>
+      <details class="module-resource lesson-deck">
+        <summary>Presentation slides</summary>
+        <div class="deck-body">
+          <section class="slide"><h4>Joint torque under load</h4><figure class="lesson-figure"><ol class="figure-flow"><li><span>Joint pivot</span></li><li><b class="figure-arrow" aria-hidden="true">·</b><span>Horizontal link</span></li><li><b class="figure-arrow" aria-hidden="true">·</b><span>Payload at radius r</span></li></ol><figcaption>Gravity produces a moment about the joint. Acceleration adds an inertial moment.</figcaption></figure></section>
+          <section class="slide"><h4>Equation and assumptions</h4><p class="equation">τ = Jα + mgr</p><p>For a horizontal link with a point payload, r is the horizontal lever arm and J is the total inertia about the joint. Neglect friction and link weight here.</p></section>
+          <section class="slide"><h4>Worked numerical example</h4><p>Take J = 0.20 kg·m², α = 2 rad/s², m = 1.5 kg, r = 0.25 m and g = 9.81 m/s².</p><p><strong>Solution.</strong> τ = 0.20 × 2 + 1.5 × 9.81 × 0.25 ≈ 4.08 N·m when acceleration and gravity compensation require torque in the same direction.</p></section>
+          <div class="deck-nav" hidden>
+            <button type="button" aria-label="Previous slide">Previous</button>
+            <button type="button" aria-label="Next slide">Next</button>
+            <span role="status"></span>
+          </div>
+        </div>
+      </details>
+      <details class="module-resource lesson-video">
+        <summary>Video</summary>
+        <div class="video-body">
+          <div class="video-slot" data-src="https://www.youtube-nocookie.com/embed/qOhz4Im6hcM" data-title="Gravity compensation on the reBot arm"></div>
+          <p><a href="https://www.youtube.com/watch?v=qOhz4Im6hcM">Watch on YouTube. Gravity compensation on the reBot arm</a></p>
+        </div>
+      </details>
     </li>
     <li class="module" id="module-2-3">
       <a class="module-id" href="#module-2-3" aria-label="Link to module 2.3">Module 2.3</a>
@@ -163,6 +391,26 @@
       <p class="format">Practical · Electronics and computer engineering</p>
       <p><strong>Learning goal.</strong> Connect feedback, PID gains and trajectory limits to tracking error, overshoot and settling time.</p>
       <p><strong>Suggested activity.</strong> Tune a simulated joint controller and compare step and trajectory responses before and after tuning.</p>
+      <details class="module-resource lesson-deck">
+        <summary>Presentation slides</summary>
+        <div class="deck-body">
+          <section class="slide"><h4>One step of a PID controller</h4><figure class="lesson-figure"><ol class="figure-flow"><li><span>Setpoint minus measurement</span></li><li><b class="figure-arrow" aria-hidden="true">·</b><span>PID controller</span></li><li><b class="figure-arrow" aria-hidden="true">·</b><span>Joint response</span></li></ol><figcaption>The next sensor measurement closes the loop. The derivative term responds to the rate of change of the error.</figcaption></figure></section>
+          <section class="slide"><h4>Equation and assumptions</h4><p class="equation">uₖ = Kₚeₖ + KᵢIₖ + Kᵈ(eₖ − eₖ₋₁)/Δt</p><p>Iₖ is the accumulated error including the current sample. Use a consistent sample time and gains matched to the input and output units.</p></section>
+          <section class="slide"><h4>Worked numerical example</h4><p>Use Kₚ = 2, Kᵢ = 1, Kᵈ = 0.05, eₖ = 0.10, eₖ₋₁ = 0.14, Iₖ = 0.03 and Δt = 0.02.</p><p><strong>Solution.</strong> The P, I and D terms are 0.20, 0.03 and −0.10. Their sum gives uₖ = 0.13 in controller output units.</p></section>
+          <div class="deck-nav" hidden>
+            <button type="button" aria-label="Previous slide">Previous</button>
+            <button type="button" aria-label="Next slide">Next</button>
+            <span role="status"></span>
+          </div>
+        </div>
+      </details>
+      <details class="module-resource lesson-video">
+        <summary>Video</summary>
+        <div class="video-body">
+          <div class="video-slot" data-src="https://www.youtube-nocookie.com/embed/QoNkpnpvEqc" data-title="PID control on a line-following robot"></div>
+          <p><a href="https://www.youtube.com/watch?v=QoNkpnpvEqc">Watch on YouTube. PID control on a line-following robot</a></p>
+        </div>
+      </details>
     </li>
     <li class="module" id="module-2-4">
       <a class="module-id" href="#module-2-4" aria-label="Link to module 2.4">Module 2.4</a>
@@ -170,6 +418,26 @@
       <p class="format">Practical · Computer engineering and electronics</p>
       <p><strong>Learning goal.</strong> Represent robot tasks as reusable sequences, with consistent coordinate frames, I/O and fault recovery across platforms.</p>
       <p><strong>Suggested activity.</strong> Implement the same simulated pick-and-place sequence through two platform interfaces and document the differences.</p>
+      <details class="module-resource lesson-deck">
+        <summary>Presentation slides</summary>
+        <div class="deck-body">
+          <section class="slide"><h4>Programming a portable pick-and-place sequence</h4><figure class="lesson-figure"><ol class="figure-flow"><li><span>Approach &amp; pick</span></li><li><b class="figure-arrow" aria-hidden="true">→</b><span>Transfer</span></li><li><b class="figure-arrow" aria-hidden="true">→</b><span>Place &amp; retreat</span></li></ol><figcaption>Separate the task sequence from robot-specific motion and I/O calls.</figcaption></figure></section>
+          <section class="slide"><h4>Equation and assumptions</h4><p class="equation">Cycle time = Σ step durations; ideal hourly output = 3,600 / cycle time in seconds</p><p>The ideal rate assumes one part per successful cycle and no idle time or retries.</p></section>
+          <section class="slide"><h4>Worked numerical example</h4><p>A programmed cycle uses 1.2 s to approach and pick, 2.1 s to transfer and 1.5 s to place and retreat.</p><p><strong>Solution.</strong> Cycle time = 4.8 s. The ideal output is 3,600/4.8 = 750 parts/h.</p></section>
+          <div class="deck-nav" hidden>
+            <button type="button" aria-label="Previous slide">Previous</button>
+            <button type="button" aria-label="Next slide">Next</button>
+            <span role="status"></span>
+          </div>
+        </div>
+      </details>
+      <details class="module-resource lesson-video">
+        <summary>Video</summary>
+        <div class="video-body">
+          <div class="video-slot" data-src="https://www.youtube-nocookie.com/embed/Gzo9G1A3wVw" data-title="Trajectory execution on a MoveIt-controlled robot arm"></div>
+          <p><a href="https://www.youtube.com/watch?v=Gzo9G1A3wVw">Watch on YouTube. Trajectory execution on a MoveIt-controlled robot arm</a></p>
+        </div>
+      </details>
     </li>
     <li class="module" id="module-2-5">
       <a class="module-id" href="#module-2-5" aria-label="Link to module 2.5">Module 2.5</a>
@@ -177,6 +445,26 @@
       <p class="format">Practical · Mechanical and electronics</p>
       <p><strong>Learning goal.</strong> Match grippers and tooling to object geometry, material, payload and the precision a task requires.</p>
       <p><strong>Suggested activity.</strong> Compare two grasp or tooling options for a set of objects. Test the chosen option in a simulator or training fixture and record failure cases.</p>
+      <details class="module-resource lesson-deck">
+        <summary>Presentation slides</summary>
+        <div class="deck-body">
+          <section class="slide"><h4>Friction grip on a vertical payload</h4><figure class="lesson-figure"><ol class="figure-flow"><li><span>Left jaw force N</span></li><li><b class="figure-arrow" aria-hidden="true">·</b><span>Payload weight mg</span></li><li><b class="figure-arrow" aria-hidden="true">·</b><span>Right jaw force N</span></li></ol><figcaption>Two opposing jaws squeeze the part. Friction at both contacts supports its weight.</figcaption></figure></section>
+          <section class="slide"><h4>Equation and assumptions</h4><p class="equation">N ≥ Smg/(2μ)</p><p>N is the normal force per jaw, μ is the friction coefficient and S is an illustrative margin. This static model assumes equal contact forces and ignores acceleration.</p></section>
+          <section class="slide"><h4>Worked numerical example</h4><p>A 0.50 kg part is held vertically with μ = 0.25 and an illustrative margin of 2.</p><p><strong>Solution.</strong> N ≥ 2 × 0.50 × 9.81/(2 × 0.25) ≈ 19.6 N per jaw under the stated assumptions.</p></section>
+          <div class="deck-nav" hidden>
+            <button type="button" aria-label="Previous slide">Previous</button>
+            <button type="button" aria-label="Next slide">Next</button>
+            <span role="status"></span>
+          </div>
+        </div>
+      </details>
+      <details class="module-resource lesson-video">
+        <summary>Video</summary>
+        <div class="video-body">
+          <div class="video-slot" data-src="https://www.youtube-nocookie.com/embed/5sSYo71LF98" data-title="Programming pick and place with a gripper · Robotiq"></div>
+          <p><a href="https://www.youtube.com/watch?v=5sSYo71LF98">Watch on YouTube. Programming pick and place with a gripper · Robotiq</a></p>
+        </div>
+      </details>
     </li>
     <li class="module" id="module-2-6">
       <a class="module-id" href="#module-2-6" aria-label="Link to module 2.6">Module 2.6</a>
@@ -184,6 +472,26 @@
       <p class="format">Practical · Electrical and IT engineering</p>
       <p><strong>Learning goal.</strong> Explain PLC scan cycles, industrial I/O and the handshakes that coordinate a robot with a production cell.</p>
       <p><strong>Suggested activity.</strong> Simulate a PLC and robot using ready, start, complete and fault signals. Test cycle completion and timeout recovery.</p>
+      <details class="module-resource lesson-deck">
+        <summary>Presentation slides</summary>
+        <div class="deck-body">
+          <section class="slide"><h4>PLC and robot handshaking</h4><figure class="lesson-figure"><ol class="figure-flow"><li><span>PLC sends Start</span></li><li><b class="figure-arrow" aria-hidden="true">→</b><span>Robot raises Busy</span></li><li><b class="figure-arrow" aria-hidden="true">→</b><span>Robot reports Done</span></li></ol><figcaption>Each side confirms its state so a new cycle waits for the current one to complete.</figcaption></figure></section>
+          <section class="slide"><h4>Equation and assumptions</h4><p class="equation">t = nTₛ</p><p>For a periodic scan of duration Tₛ, n full scan intervals span time t. Fieldbus and robot response add separate delays.</p></section>
+          <section class="slide"><h4>Worked numerical example</h4><p>A simulated PLC scans every 10 ms. An acknowledgement arrives three full scan intervals after Start.</p><p><strong>Solution.</strong> Elapsed PLC time = 3 × 10 = 30 ms. Log the acknowledgement separately from the time taken to finish motion.</p></section>
+          <div class="deck-nav" hidden>
+            <button type="button" aria-label="Previous slide">Previous</button>
+            <button type="button" aria-label="Next slide">Next</button>
+            <span role="status"></span>
+          </div>
+        </div>
+      </details>
+      <details class="module-resource lesson-video">
+        <summary>Video</summary>
+        <div class="video-body">
+          <div class="video-slot" data-src="https://www.youtube-nocookie.com/embed/ffpFAqEQ-ec" data-title="PLC and robot handshaking demonstration"></div>
+          <p><a href="https://www.youtube.com/watch?v=ffpFAqEQ-ec">Watch on YouTube. PLC and robot handshaking demonstration</a></p>
+        </div>
+      </details>
     </li>
     <li class="module" id="module-2-7">
       <a class="module-id" href="#module-2-7" aria-label="Link to module 2.7">Module 2.7</a>
@@ -191,6 +499,26 @@
       <p class="format">Practical · Computer engineering and electronics</p>
       <p><strong>Learning goal.</strong> Explain how camera calibration, depth and coordinate transforms turn image observations into robot targets.</p>
       <p><strong>Suggested activity.</strong> Calibrate a camera or use a calibrated dataset. Estimate a target pose and check the position error in the robot frame.</p>
+      <details class="module-resource lesson-deck">
+        <summary>Presentation slides</summary>
+        <div class="deck-body">
+          <section class="slide"><h4>Estimating depth with stereo vision</h4><figure class="lesson-figure"><ol class="figure-flow"><li><span>Left image xₗ</span></li><li><b class="figure-arrow" aria-hidden="true">·</b><span>Disparity xₗ − xᵣ</span></li><li><b class="figure-arrow" aria-hidden="true">·</b><span>Right image xᵣ</span></li></ol><figcaption>A closer point produces a larger horizontal shift between rectified images of the same feature.</figcaption></figure></section>
+          <section class="slide"><h4>Equation and assumptions</h4><p class="equation">Z = fB/d</p><p>Z is depth, f is focal length in pixels, B is camera baseline in metres and d is disparity in pixels.</p></section>
+          <section class="slide"><h4>Worked numerical example</h4><p>For f = 600 px and B = 0.08 m, a matched feature has disparity d = 48 px.</p><p><strong>Solution.</strong> Z = (600 × 0.08)/48 = 1.0 m. The model assumes a calibrated, rectified stereo pair and a correct match.</p></section>
+          <div class="deck-nav" hidden>
+            <button type="button" aria-label="Previous slide">Previous</button>
+            <button type="button" aria-label="Next slide">Next</button>
+            <span role="status"></span>
+          </div>
+        </div>
+      </details>
+      <details class="module-resource lesson-video">
+        <summary>Video</summary>
+        <div class="video-body">
+          <div class="video-slot" data-src="https://www.youtube-nocookie.com/embed/LBMsWJJxLXQ" data-title="Robot navigation with a RealSense stereo depth camera"></div>
+          <p><a href="https://www.youtube.com/watch?v=LBMsWJJxLXQ">Watch on YouTube. Robot navigation with a RealSense stereo depth camera</a></p>
+        </div>
+      </details>
     </li>
     <li class="module" id="module-2-8">
       <a class="module-id" href="#module-2-8" aria-label="Link to module 2.8">Module 2.8</a>
@@ -198,6 +526,26 @@
       <p class="format">Practical · IT and computer engineering</p>
       <p><strong>Learning goal.</strong> Design operator screens and supervisory views for robot state, alarms and production data.</p>
       <p><strong>Suggested activity.</strong> Build a mock HMI or SCADA view for a simulated cell. Walk through start-up, a fault and recovery from the operator’s perspective.</p>
+      <details class="module-resource lesson-deck">
+        <summary>Presentation slides</summary>
+        <div class="deck-body">
+          <section class="slide"><h4>Reading alarms in an HMI</h4><figure class="lesson-figure"><ol class="figure-flow"><li><span>Fault detected</span></li><li><b class="figure-arrow" aria-hidden="true">→</b><span>Operator acknowledges</span></li><li><b class="figure-arrow" aria-hidden="true">→</b><span>Condition clears</span></li></ol><figcaption>An alarm display can record occurrence, acknowledgement and clearance as distinct events.</figcaption></figure></section>
+          <section class="slide"><h4>Equation and assumptions</h4><p class="equation">Acknowledgement delay = tₐ − tₒ; active duration = t꜀ − tₒ</p><p>tₒ is the occurrence time, tₐ is acknowledgement time and t꜀ is condition clearance time.</p></section>
+          <section class="slide"><h4>Worked numerical example</h4><p>A simulated alarm starts at 11:15:00, is acknowledged at 11:15:08 and clears at 11:15:21.</p><p><strong>Solution.</strong> Acknowledgement takes 8 s. The condition remains active for 21 s from occurrence.</p></section>
+          <div class="deck-nav" hidden>
+            <button type="button" aria-label="Previous slide">Previous</button>
+            <button type="button" aria-label="Next slide">Next</button>
+            <span role="status"></span>
+          </div>
+        </div>
+      </details>
+      <details class="module-resource lesson-video">
+        <summary>Video</summary>
+        <div class="video-body">
+          <div class="video-slot" data-src="https://www.youtube-nocookie.com/embed/oIdTlxhRRNg" data-title="HMI alarm list and acknowledgement in TIA Portal"></div>
+          <p><a href="https://www.youtube.com/watch?v=oIdTlxhRRNg">Watch on YouTube. HMI alarm list and acknowledgement in TIA Portal</a></p>
+        </div>
+      </details>
     </li>
     <li class="module" id="module-2-9">
       <a class="module-id" href="#module-2-9" aria-label="Link to module 2.9">Module 2.9</a>
@@ -205,6 +553,26 @@
       <p class="format">Practical · Computer and IT engineering</p>
       <p><strong>Learning goal.</strong> Use nodes, topics, services, actions and coordinate transforms to connect robot components in ROS 2.</p>
       <p><strong>Suggested activity.</strong> Run a mobile robot in simulation. Inspect sensor topics and transforms, then send a navigation goal and review the result.</p>
+      <details class="module-resource lesson-deck">
+        <summary>Presentation slides</summary>
+        <div class="deck-body">
+          <section class="slide"><h4>ROS 2 topic update rates</h4><figure class="lesson-figure"><ol class="figure-flow"><li><span>Sensor node</span></li><li><b class="figure-arrow" aria-hidden="true">→</b><span>Laser scan topic</span></li><li><b class="figure-arrow" aria-hidden="true">→</b><span>Navigation subscriber</span></li></ol><figcaption>A publisher sends messages to a topic. Matching subscribers receive the stream according to their QoS settings.</figcaption></figure></section>
+          <section class="slide"><h4>Equation and assumptions</h4><p class="equation">T = 1/f; payload rate = f × message size</p><p>T is the nominal interval, f is publication frequency, and the payload rate excludes transport overhead.</p></section>
+          <section class="slide"><h4>Worked numerical example</h4><p>A simulated scan publisher sends 2,000-byte messages at 10 Hz.</p><p><strong>Solution.</strong> The nominal interval is 0.10 s. Payload rate is 20,000 B/s or 20 kB/s per stream.</p></section>
+          <div class="deck-nav" hidden>
+            <button type="button" aria-label="Previous slide">Previous</button>
+            <button type="button" aria-label="Next slide">Next</button>
+            <span role="status"></span>
+          </div>
+        </div>
+      </details>
+      <details class="module-resource lesson-video">
+        <summary>Video</summary>
+        <div class="video-body">
+          <div class="video-slot" data-src="https://www.youtube-nocookie.com/embed/gMnB15pdLvw" data-title="ROS 2 topics, publishers and subscribers"></div>
+          <p><a href="https://www.youtube.com/watch?v=gMnB15pdLvw">Watch on YouTube. ROS 2 topics, publishers and subscribers</a></p>
+        </div>
+      </details>
     </li>
     <li class="module" id="module-2-10">
       <a class="module-id" href="#module-2-10" aria-label="Link to module 2.10">Module 2.10</a>
@@ -212,6 +580,26 @@
       <p class="format">Practical · All robot types and disciplines</p>
       <p><strong>Learning goal.</strong> Integrate perception, control, automation and operator feedback into a coordinated robotic system.</p>
       <p><strong>Suggested activity.</strong> Build a simulated cell that detects, handles and tracks objects. Demonstrate a normal cycle and a fault, then report cycle time and success rate.</p>
+      <details class="module-resource lesson-deck">
+        <summary>Presentation slides</summary>
+        <div class="deck-body">
+          <section class="slide"><h4>Measuring integrated cell performance</h4><figure class="lesson-figure"><ol class="figure-flow"><li><span>Camera classifies</span></li><li><b class="figure-arrow" aria-hidden="true">→</b><span>Robot sorts</span></li><li><b class="figure-arrow" aria-hidden="true">→</b><span>Cell logs outcome</span></li></ol><figcaption>A complete trial exercises perception, motion and the result log together.</figcaption></figure></section>
+          <section class="slide"><h4>Equation and assumptions</h4><p class="equation">Success rate = successful cycles / attempted cycles; effective rate = successful cycles / elapsed time</p><p>Use all attempts in the success denominator and the full observation window for effective output.</p></section>
+          <section class="slide"><h4>Worked numerical example</h4><p>A test cell attempts 50 cycles in 6 min and sorts 47 parts correctly.</p><p><strong>Solution.</strong> Success rate = 47/50 = 94%. Effective rate = 47/6 ≈ 7.83 correct parts/min.</p></section>
+          <div class="deck-nav" hidden>
+            <button type="button" aria-label="Previous slide">Previous</button>
+            <button type="button" aria-label="Next slide">Next</button>
+            <span role="status"></span>
+          </div>
+        </div>
+      </details>
+      <details class="module-resource lesson-video">
+        <summary>Video</summary>
+        <div class="video-body">
+          <div class="video-slot" data-src="https://www.youtube-nocookie.com/embed/f3Ll-fErrto" data-title="Industrial vision inspection on a FANUC assembly cell"></div>
+          <p><a href="https://www.youtube.com/watch?v=f3Ll-fErrto">Watch on YouTube. Industrial vision inspection on a FANUC assembly cell</a></p>
+        </div>
+      </details>
     </li>
   </ol>
 </section>
@@ -227,36 +615,156 @@
       <h3>Fundamentals of Machine Learning</h3>
       <p><strong>Learning goal.</strong> Distinguish classification, regression and clustering. Use train, validation and test splits to evaluate a model against a baseline.</p>
       <p><strong>Suggested activity.</strong> Train a classifier on robot sensor logs. Split by run, report test performance and inspect the errors.</p>
+      <details class="module-resource lesson-deck">
+        <summary>Presentation slides</summary>
+        <div class="deck-body">
+          <section class="slide"><h4>Evaluating a robot fault classifier</h4><figure class="lesson-figure"><ul class="figure-bars"><li>Precision · 85.7%<span class="bar-track" aria-hidden="true"><span class="bar-fill" style="width:85.7%"></span></span></li><li>Recall · 90.0%<span class="bar-track" aria-hidden="true"><span class="bar-fill" style="width:90%"></span></span></li></ul><figcaption>The three counts reveal how many flagged faults are real and how many real faults were missed.</figcaption></figure></section>
+          <section class="slide"><h4>Equation and assumptions</h4><p class="equation">Precision = TP/(TP + FP); recall = TP/(TP + FN)</p><p>Compute both metrics on held-out runs. Precision describes alert reliability and recall describes fault coverage.</p></section>
+          <section class="slide"><h4>Worked numerical example</h4><p>A simulated sensor classifier flags 18 real faults and 3 normal samples, while missing 2 real faults.</p><p><strong>Solution.</strong> Precision = 18/21 ≈ 85.7%. Recall = 18/20 = 90.0%.</p></section>
+          <div class="deck-nav" hidden>
+            <button type="button" aria-label="Previous slide">Previous</button>
+            <button type="button" aria-label="Next slide">Next</button>
+            <span role="status"></span>
+          </div>
+        </div>
+      </details>
+      <details class="module-resource lesson-video">
+        <summary>Video</summary>
+        <div class="video-body">
+          <div class="video-slot" data-src="https://www.youtube-nocookie.com/embed/Kdsp6soqA7o" data-title="The confusion matrix · StatQuest"></div>
+          <p><a href="https://www.youtube.com/watch?v=Kdsp6soqA7o">Watch on YouTube. The confusion matrix · StatQuest</a></p>
+        </div>
+      </details>
     </li>
     <li class="module" id="module-3-2">
       <a class="module-id" href="#module-3-2" aria-label="Link to module 3.2">Module 3.2</a>
       <h3>Robotic Systems</h3>
       <p><strong>Learning goal.</strong> Map the flow of information between perception, state estimation, planning, control and actuation.</p>
       <p><strong>Suggested activity.</strong> Trace a mobile robot’s behaviour in simulation. Introduce a delayed sensor measurement and measure how it affects tracking.</p>
+      <details class="module-resource lesson-deck">
+        <summary>Presentation slides</summary>
+        <div class="deck-body">
+          <section class="slide"><h4>From sensor latency to position change</h4><figure class="lesson-figure"><ol class="figure-flow"><li><span>Laser scan</span></li><li><b class="figure-arrow" aria-hidden="true">→</b><span>Pose estimator</span></li><li><b class="figure-arrow" aria-hidden="true">→</b><span>Planner &amp; controller</span></li></ol><figcaption>Age accumulates between sensing and the control update. A moving robot can change position during that interval.</figcaption></figure></section>
+          <section class="slide"><h4>Equation and assumptions</h4><p class="equation">Δx = vΔt</p><p>For straight motion at constant v, multiply by data age Δt to estimate the travelled distance.</p></section>
+          <section class="slide"><h4>Worked numerical example</h4><p>A robot moves at 0.8 m/s. The plan uses observations that are 150 ms old.</p><p><strong>Solution.</strong> Δx = 0.8 × 0.150 = 0.12 m. Compare that distance with the clearance used by the planner.</p></section>
+          <div class="deck-nav" hidden>
+            <button type="button" aria-label="Previous slide">Previous</button>
+            <button type="button" aria-label="Next slide">Next</button>
+            <span role="status"></span>
+          </div>
+        </div>
+      </details>
+      <details class="module-resource lesson-video">
+        <summary>Video</summary>
+        <div class="video-body">
+          <div class="video-slot" data-src="https://www.youtube-nocookie.com/embed/O3RKzukyiFQ" data-title="Real-time A* replanning on a mobile robot"></div>
+          <p><a href="https://www.youtube.com/watch?v=O3RKzukyiFQ">Watch on YouTube. Real-time A* replanning on a mobile robot</a></p>
+        </div>
+      </details>
     </li>
     <li class="module" id="module-3-3">
       <a class="module-id" href="#module-3-3" aria-label="Link to module 3.3">Module 3.3</a>
       <h3>Computer Vision I</h3>
       <p><strong>Learning goal.</strong> Use filtering, thresholding, features and basic detection to extract relevant information from images.</p>
       <p><strong>Suggested activity.</strong> Build a simple object-detection pipeline and compare its performance across different lighting and viewpoints.</p>
+      <details class="module-resource lesson-deck">
+        <summary>Presentation slides</summary>
+        <div class="deck-body">
+          <section class="slide"><h4>Thresholding an inspection image</h4><figure class="lesson-figure"><div class="pixel-row" aria-label="Sample pixel intensities"><span style="background:rgb(25 25 25);color:white">25</span><span style="background:rgb(30 30 30);color:white">30</span><span style="background:rgb(45 45 45);color:white">45</span><span style="background:rgb(140 140 140);color:black">140</span><span style="background:rgb(180 180 180);color:black">180</span><span style="background:rgb(210 210 210);color:black">210</span></div><figcaption>A threshold maps intensities into two classes for simple segmentation.</figcaption></figure></section>
+          <section class="slide"><h4>Equation and assumptions</h4><p class="equation">B(x,y) = 1 if I(x,y) ≥ T, otherwise 0</p><p>I is pixel intensity, T is the threshold and B is the resulting binary mask.</p></section>
+          <section class="slide"><h4>Worked numerical example</h4><p>Apply T = 80 to intensities [25, 30, 45, 140, 180, 210].</p><p><strong>Solution.</strong> The mask is [0, 0, 0, 1, 1, 1]. Three of six pixels are selected. Check whether the threshold still works under different lighting.</p></section>
+          <div class="deck-nav" hidden>
+            <button type="button" aria-label="Previous slide">Previous</button>
+            <button type="button" aria-label="Next slide">Next</button>
+            <span role="status"></span>
+          </div>
+        </div>
+      </details>
+      <details class="module-resource lesson-video">
+        <summary>Video</summary>
+        <div class="video-body">
+          <div class="video-slot" data-src="https://www.youtube-nocookie.com/embed/BA00xTv5-Z4" data-title="Image thresholding in OpenCV"></div>
+          <p><a href="https://www.youtube.com/watch?v=BA00xTv5-Z4">Watch on YouTube. Image thresholding in OpenCV</a></p>
+        </div>
+      </details>
     </li>
     <li class="module" id="module-3-4">
       <a class="module-id" href="#module-3-4" aria-label="Link to module 3.4">Module 3.4</a>
       <h3>Ethics of AI and Robotics</h3>
       <p><strong>Learning goal.</strong> Evaluate robotic systems for safety, privacy, fairness, accountability and the role of human oversight.</p>
       <p><strong>Suggested activity.</strong> Write a case assessment for a vision-guided robot in a shared workspace. Identify affected people, likely failures and mitigations.</p>
+      <details class="module-resource lesson-deck">
+        <summary>Presentation slides</summary>
+        <div class="deck-body">
+          <section class="slide"><h4>Auditing error across groups</h4><figure class="lesson-figure"><ul class="figure-bars"><li>Group A miss rate · 4%<span class="bar-track" aria-hidden="true"><span class="bar-fill" style="width:4%"></span></span></li><li>Group B miss rate · 12%<span class="bar-track" aria-hidden="true"><span class="bar-fill" style="width:12%"></span></span></li></ul><figcaption>Both groups use the same event definition and test protocol. Compare their miss rates before interpreting the aggregate.</figcaption></figure></section>
+          <section class="slide"><h4>Equation and assumptions</h4><p class="equation">False negative rate = FN/(TP + FN); gap = |FNRₐ − FNRᵦ|</p><p>Report group sizes and conditions alongside any disparity. Investigate why errors differ and who is affected.</p></section>
+          <section class="slide"><h4>Worked numerical example</h4><p>An access robot misses 4 of 100 valid detections in one test group and 12 of 100 in another.</p><p><strong>Solution.</strong> Miss rates are 4% and 12%. The gap is 8 percentage points. The combined rate is 8%.</p></section>
+          <div class="deck-nav" hidden>
+            <button type="button" aria-label="Previous slide">Previous</button>
+            <button type="button" aria-label="Next slide">Next</button>
+            <span role="status"></span>
+          </div>
+        </div>
+      </details>
+      <details class="module-resource lesson-video">
+        <summary>Video</summary>
+        <div class="video-body">
+          <div class="video-slot" data-src="https://www.youtube-nocookie.com/embed/UG_X_7g63rY" data-title="How I’m fighting bias in algorithms · Joy Buolamwini"></div>
+          <p><a href="https://www.youtube.com/watch?v=UG_X_7g63rY">Watch on YouTube. How I’m fighting bias in algorithms · Joy Buolamwini</a></p>
+        </div>
+      </details>
     </li>
     <li class="module" id="module-3-5">
       <a class="module-id" href="#module-3-5" aria-label="Link to module 3.5">Module 3.5</a>
       <h3>Artificial Intelligence and Data Analytics for Engineers</h3>
       <p><strong>Learning goal.</strong> Turn engineering data into features, visualizations and performance indicators for a decision.</p>
       <p><strong>Suggested activity.</strong> Use robot logs to investigate an engineering question. Clean the data, compare a baseline and quantify uncertainty or error.</p>
+      <details class="module-resource lesson-deck">
+        <summary>Presentation slides</summary>
+        <div class="deck-body">
+          <section class="slide"><h4>From vibration samples to an engineering indicator</h4><figure class="lesson-figure"><ol class="figure-flow"><li><span>Accelerometer samples</span></li><li><b class="figure-arrow" aria-hidden="true">→</b><span>Windowed RMS</span></li><li><b class="figure-arrow" aria-hidden="true">→</b><span>Trend over time</span></li></ol><figcaption>RMS compresses a window of acceleration measurements into one magnitude indicator.</figcaption></figure></section>
+          <section class="slide"><h4>Equation and assumptions</h4><p class="equation">RMS = √[(x₁² + ⋯ + xₙ²)/n]</p><p>Keep sample units consistent and compare windows under similar operating conditions.</p></section>
+          <section class="slide"><h4>Worked numerical example</h4><p>An illustrative window contains acceleration samples [−2, 0, 2, 0] m/s².</p><p><strong>Solution.</strong> RMS = √[(4 + 0 + 4 + 0)/4] = √2 ≈ 1.41 m/s². Compare same-speed windows to assess changes.</p></section>
+          <div class="deck-nav" hidden>
+            <button type="button" aria-label="Previous slide">Previous</button>
+            <button type="button" aria-label="Next slide">Next</button>
+            <span role="status"></span>
+          </div>
+        </div>
+      </details>
+      <details class="module-resource lesson-video">
+        <summary>Video</summary>
+        <div class="video-body">
+          <div class="video-slot" data-src="https://www.youtube-nocookie.com/embed/InMlOMcUzM4" data-title="Predictive maintenance using deep learning · MATLAB"></div>
+          <p><a href="https://www.youtube.com/watch?v=InMlOMcUzM4">Watch on YouTube. Predictive maintenance using deep learning · MATLAB</a></p>
+        </div>
+      </details>
     </li>
     <li class="module" id="module-3-6">
       <a class="module-id" href="#module-3-6" aria-label="Link to module 3.6">Module 3.6</a>
       <h3>Robotic Sensor Systems</h3>
       <p><strong>Learning goal.</strong> Compare sensor range, resolution, sampling, calibration and uncertainty. Explain why timestamps and reference frames matter for sensor fusion.</p>
       <p><strong>Suggested activity.</strong> Estimate a robot’s motion from wheel encoder and inertial data. Compare the combined estimate with each sensor alone using a reference trajectory.</p>
+      <details class="module-resource lesson-deck">
+        <summary>Presentation slides</summary>
+        <div class="deck-body">
+          <section class="slide"><h4>Fusing independent position readings</h4><figure class="lesson-figure"><ul class="figure-bars"><li>Encoder share of total weight · 80%<span class="bar-track" aria-hidden="true"><span class="bar-fill" style="width:80%"></span></span></li><li>External sensor share · 20%<span class="bar-track" aria-hidden="true"><span class="bar-fill" style="width:20%"></span></span></li></ul><figcaption>If readings are unbiased and independent, the more precise estimate receives more weight.</figcaption></figure></section>
+          <section class="slide"><h4>Equation and assumptions</h4><p class="equation">x̂ = (x₁/σ₁² + x₂/σ₂²)/(1/σ₁² + 1/σ₂²)</p><p>x₁ and x₂ measure the same position in the same frame and instant. σ₁ and σ₂ are standard deviations.</p></section>
+          <section class="slide"><h4>Worked numerical example</h4><p>An encoder gives 1.10 ± 0.10 m and an external sensor gives 0.90 ± 0.20 m, with uncertainties expressed as one standard deviation.</p><p><strong>Solution.</strong> Weights are proportional to 100 and 25. x̂ = (110 + 22.5)/125 = 1.06 m.</p></section>
+          <div class="deck-nav" hidden>
+            <button type="button" aria-label="Previous slide">Previous</button>
+            <button type="button" aria-label="Next slide">Next</button>
+            <span role="status"></span>
+          </div>
+        </div>
+      </details>
+      <details class="module-resource lesson-video">
+        <summary>Video</summary>
+        <div class="video-body">
+          <div class="video-slot" data-src="https://www.youtube-nocookie.com/embed/SA2kviWRW3M" data-title="Extended Kalman filtering on a TurtleBot3"></div>
+          <p><a href="https://www.youtube.com/watch?v=SA2kviWRW3M">Watch on YouTube. Extended Kalman filtering on a TurtleBot3</a></p>
+        </div>
+      </details>
     </li>
   </ol>
 </section>
@@ -268,5 +776,50 @@
       <p><a href="../#robotics-examples">Robotics worked examples</a> · <a href="../#curriculum">Teaching curriculum overview</a></p>
     </div>
   </footer>
+
+  <script>
+    for (const deck of document.querySelectorAll(".lesson-deck")) {
+      const slides = [...deck.querySelectorAll(".slide")];
+      const nav = deck.querySelector(".deck-nav");
+      const [prev, next] = nav.querySelectorAll("button");
+      const status = nav.querySelector("[role=status]");
+      let current = 0;
+
+      function showSlide(index) {
+        current = index;
+        slides.forEach((slide, position) => { slide.hidden = position !== current; });
+        prev.disabled = current === 0;
+        next.disabled = current === slides.length - 1;
+        status.textContent = `Slide ${current + 1} of ${slides.length}: ${slides[current].querySelector("h4").textContent}`;
+      }
+
+      prev.addEventListener("click", () => {
+        showSlide(current - 1);
+        if (prev.disabled) next.focus();
+      });
+      next.addEventListener("click", () => {
+        showSlide(current + 1);
+        if (next.disabled) prev.focus();
+      });
+      showSlide(0);
+      nav.hidden = false;
+    }
+
+    for (const resource of document.querySelectorAll(".lesson-video")) {
+      resource.addEventListener("toggle", () => {
+        const slot = resource.querySelector(".video-slot");
+        if (!resource.open || slot.firstChild) return;
+
+        const frame = document.createElement("iframe");
+        frame.title = slot.dataset.title;
+        frame.src = slot.dataset.src;
+        frame.loading = "lazy";
+        frame.referrerPolicy = "strict-origin-when-cross-origin";
+        frame.allow = "encrypted-media; picture-in-picture; fullscreen";
+        frame.allowFullscreen = true;
+        slot.append(frame);
+      });
+    }
+  </script>
 </body>
 </html>
