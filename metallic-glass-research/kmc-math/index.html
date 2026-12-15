@@ -1,0 +1,70 @@
+<!doctype html><html lang="en"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Hill–Mandel and kMC | Metallic Glass Research</title>
+<script defer src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-svg.js"></script>
+<style>*{box-sizing:border-box}body{margin:auto;max-width:920px;padding:2rem 5%;font:17px/1.7 "DM Sans",system-ui;color:#172d47;background:#f9fbff}a{color:#1748b3;text-underline-offset:4px}nav{display:flex;flex-wrap:wrap;gap:8px 20px;font-size:15px}h1,h2{line-height:1.18;letter-spacing:-.03em}h1{font-size:clamp(34px,6vw,56px);margin:38px 0 16px}h2{border-top:1px solid #c9d7ea;padding-top:26px;margin-top:48px;color:#143d78}mjx-container[display=true]{background:white;border-left:3px solid #3273ce;overflow:auto;padding:16px 10px;font-size:99%!important}header p{font-size:19px;color:#455e77}footer{margin:3rem 0}</style>
+<header><a href="../">← Metallic Glass Research</a><h1>From cell events to specimen stress</h1><p>How to check virtual work, estimate a stochastic material tangent and compare kinetic Monte Carlo (kMC) with a variational update.</p>
+<nav><a href="#work">Virtual work</a><a href="#events">Events</a><a href="#tangent">Tangent</a><a href="#flux">Dissipation</a><a href="#step">Comparison</a></nav></header><main><h2 id="work">01 · Hill–Mandel condition</h2>
+<p>Let \(V_0=|\Omega_0|\) be the reference cell volume. The specimen deformation gradient \(F\) and first Piola–Kirchhoff stress \(P\) are work conjugate. Subscript \(m\) denotes the mesoscale.</p>
+\[\langle q\rangle=\frac1{V_0}\int_{\Omega_0}q\,dV,\qquad A:B=\sum_{i,J} A_{iJ}B_{iJ}.\]
+\[x_m(X)=FX+w(X),\quad F_m=F+\nabla_X w,\quad P=\langle P_m\rangle.\]
+<p>For periodic fluctuations \(w\) with opposite tractions on paired faces, or zero fluctuations on the boundary, \(\langle F_m\rangle=F\). At equilibrium without body forces, integration by parts gives</p>
+\[\begin{aligned}
+\langle P_m:\delta F_m\rangle-P:\delta F
+&=\langle P_m:\nabla_X\delta w\rangle\\
+&=\frac1{V_0}\left[\int_{\partial\Omega_0}(P_m N)\cdot\delta w\,dS
+-\int_{\Omega_0}\operatorname{Div}_X P_m\cdot\delta w\,dV\right]=0 .
+\end{aligned}\]
+<p>Here \(N\) is the outward reference normal. Check each independent virtual mode after equilibration. With \(W=P:\delta F\) and \(W_m=\langle P_m:\delta F_m\rangle\), report both the absolute mismatch and</p>
+\[r_{\rm HM}=\frac{|W-W_m|}{\max(|W|,|W_m|,W_{\rm floor})}.\]
+<p>A small positive work density \(W_{\rm floor}\) keeps the diagnostic finite near zero work.</p>
+<h2 id="events">02 · Event kinetics and plastic strain</h2>
+<p>At fixed loading between jumps, assign each allowed event \(e\) and direction \(s\in\{+,-\}\) a rate. One thermally activated choice uses a local barrier \(\Delta G_e^{\ddagger,s}\) and attempt frequency \(\nu_e^s\).</p>
+\[k_e^s=\nu_e^s\exp\!\left[-\frac{\Delta G_e^{\ddagger,s}(\sigma_e,z)}{k_BT}\right],\qquad K=\sum_{e,s}k_e^s.\]
+\[\tau=-\frac{\ln U}{K},\quad U\sim{\cal U}(0,1),\qquad \Pr(e,s)=k_e^s/K.\]
+<p>Use an independent uniform draw to select the event. Stop at the step boundary if the waiting time exceeds the remaining time or \(K=0\). After each jump, update the configuration, restore force balance and refresh the rates using the local Cauchy stress and absolute temperature.</p>
+\[\operatorname{Div}_X P_m=0,\qquad \sigma_m=(\det F_m)^{-1}P_mF_m^{\mathsf T}.\]
+<p>Express all event strain increments \(b_e^s=\Delta\varepsilon_e^{P,s}\) in a common frame, including cell-volume weights if needed. For additive increments, the trajectory sum and its probability-flux counterpart are</p>
+\[\Delta\varepsilon^P_{\rm kMC}=\sum_{\ell=1}^{M} b_{e_\ell}^{s_\ell}(z_{\ell^-}),\qquad
+\Delta\bar\varepsilon^P=\int_{t_n}^{t_{n+1}}\sum_{e,s}q_e^s(t)b_e^s(t)\,dt.\]
+<p>Here \(M\) counts accepted jumps and \(q_e^s\) is the directional probability flux defined below. If \(p\) denotes accumulated equivalent plastic strain, a pathwise convention is</p>
+\[g(b)=\sqrt{\tfrac23\,\operatorname{dev}b:\operatorname{dev}b},\quad
+p_{n+1}=p_n+\sum_\ell g(b_\ell),\qquad
+\Delta\bar p=\int_{t_n}^{t_{n+1}}\sum_{e,s}q_e^s g(b_e^s)\,dt.\]
+<p>Reverse jumps can cancel the signed strain while increasing accumulated strain. A net flux alone cannot recover the total jump count.</p>
+<h2 id="tangent">03 · Paired estimate of the material tangent</h2>
+<p>Differentiate the expected end-of-step stress with respect to the imposed gradient. Hold the initial state, input \(p\), temperature and step duration fixed across each pair. The two trajectories may evolve differently.</p>
+\[A_{iJkL}=\left.\frac{\partial\,\mathbb E[P_{iJ,n+1}]}{\partial F_{kL}}\right|_{z_n,T,p,\Delta t},\qquad F^\pm=F\pm h\,e_k\otimes e_L.\]
+<p>For column \(kL\), replay the same random stream \(\omega_r\) in both runs. Draw independent streams across pairs.</p>
+\[D_{r,iJ}=\frac{P_{iJ}(F^+;\omega_r)-P_{iJ}(F^-;\omega_r)}{2h},\qquad
+\widehat A_{iJkL}=\frac1N\sum_{r=1}^N D_{r,iJ}.\]
+\[{\rm SE}(\widehat A_{iJkL})=\sqrt{\frac{\sum_r(D_{r,iJ}-\widehat A_{iJkL})^2}{N(N-1)}}.\]
+<p>For a smooth mean stress, central differencing has bias of order \(h^2\). Small perturbations can still change which event fires. Halve \(h\) at fixed \(\Delta t\), increase \(N\) and compare changes with sampling uncertainty. Then refine \(\Delta t\) over the same loading history. If the estimate remains noisy, average replicate updates and test a quasi-Newton secant approximation.</p>
+<h2 id="flux">04 · From probability flux to dissipation</h2>
+<p>Orient each reversible edge once, from state \(i\) to \(j\). Write \(z_i\) for its source occupancy probability (the \(p_i\) of the master equation). For positive directional fluxes,</p>
+\[q_e^+=z_i k_{i\to j},\qquad q_e^-=z_j k_{j\to i},\qquad J_e=q_e^+-q_e^-.\]
+\[X_e=k_BT\ln\frac{q_e^+}{q_e^-},\qquad
+X_e J_e=k_BT(q_e^+-q_e^-)\ln\frac{q_e^+}{q_e^-}\ge0.\]
+<p>Local detailed balance gives \(\ln(k_{i\to j}/k_{j\to i})=-(G_j-G_i)/(k_BT)\) when the energy difference includes the imposed work. The occupancy ratio contributes the mixing term to the force.</p>
+<p>To integrate over a trial flux \(j\), freeze the activity \(a_e=2\sqrt{q_e^+q_e^-}\) at the reference state. The identity \(J_e=a_e\sinh(X_e/(2k_BT))\) then gives the inverse relation and its primitive.</p>
+\[X_e(j)=2k_BT\,\operatorname{arsinh}(j/a_e),\]
+\[\begin{aligned}
+\phi_e(j)&=\int_0^j X_e(u)\,du\\
+&=2k_BT\left[j\operatorname{arsinh}(j/a_e)-\sqrt{j^2+a_e^2}+a_e\right].
+\end{aligned}\]
+\[\phi_e(0)=0,\quad\phi'_e(J_e)=X_e,\quad\phi''_e(j)=\frac{2k_BT}{\sqrt{j^2+a_e^2}}>0.\]
+<p>The potential has units of energy per time per cell for a cell-level probability law. Divide by \(V_0\) for a density. At zero occupancy the logarithm can be singular. A frozen zero activity can block inflow, so boundary states need a separate limiting treatment.</p>
+<h2 id="step">05 · Incremental update and kMC comparison</h2>
+<p>Consider a closed, isothermal network with conservative driving. Let \(B_{\cdot e}=e_j-e_i\) be the incidence column, so \(\dot z=BJ\). One candidate step uses activities evaluated at \(z_n\) under the imposed loading.</p>
+\[D_b(z_n,z)=\min_{\Delta t\,Bj=z-z_n}
+\frac{\Delta t}{V_0}\sum_e\phi_e(j_e;a_{e,n}).\]
+\[\psi(F,z)=\frac1{V_0}\sum_i z_i[G_i(F,T)+k_BT\ln z_i],\qquad
+\Pi_{n+1}(z)=\psi(F_{n+1},z)+D_b(z_n,z).\]
+\[z_{n+1}^{\rm var}\in\underset{z_i\ge0,\ \sum_i z_i=1}{\arg\min}\ \Pi_{n+1}(z).\]
+<p>For an interior solution, differentiation with respect to the trial flux gives</p>
+\[\phi'_e(j_e^*)=-V_0(B^{\mathsf T}\nabla_z\psi)_e,\qquad z_{n+1}^{\rm var}=z_n+\Delta t\,Bj^*.\]
+<p>As the step shrinks, the right side of the force equation approaches the initial log-flux force for smooth positive states. For opposite increments \(b_e^-=-b_e^+\), use \(\Delta\varepsilon^P_{\rm var}=\Delta t\sum_e j_e^* b_e^+\). Otherwise retain both directional fluxes as in Section 02.</p>
+<p>For \(R\) independent kMC paths, let \(I_r\) be the final state index. Compare the predicted distribution with the empirical occupancy and compare the signed strain increments.</p>
+\[\hat z=\frac1R\sum_r e_{I_r},\qquad
+\widehat{\Delta\varepsilon^P}=\frac1R\sum_r\Delta\varepsilon^P_r.\]
+\[E_z=\tfrac12\|z_{n+1}^{\rm var}-\hat z\|_1,\qquad
+E_\varepsilon=\|\Delta\varepsilon^P_{\rm var}-\widehat{\Delta\varepsilon^P}\|_F.\]
+<p>Track both errors and their values divided by \(\Delta t\). The latter test whether the rates agree even as the increments vanish. Increase the ensemble size to resolve rare events and repeat at a fixed final time. Agreement remains a numerical test.</p></main><footer><a href="../equations/">Research equations</a> · <a href="../">Return to proposal</a></footer></html>
